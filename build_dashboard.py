@@ -12,9 +12,7 @@ from analysis.data_loader import DEFAULT_WORKBOOK, PROJECT_ROOT, load_days
 OUTPUT = PROJECT_ROOT / "docs" / "data" / "dashboard.json"
 
 
-def build_static_data(workbook: Path | str = DEFAULT_WORKBOOK, output: Path | str = OUTPUT) -> dict:
-    days, warnings = load_days(workbook)
-    data = dashboard_data(days, warnings, source_name=Path(workbook).name)
+def write_dashboard_json(data: dict, output: Path | str = OUTPUT) -> None:
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
     handle, temp_name = tempfile.mkstemp(prefix="dashboard-", suffix=".json", dir=output.parent)
@@ -26,6 +24,12 @@ def build_static_data(workbook: Path | str = DEFAULT_WORKBOOK, output: Path | st
     finally:
         if os.path.exists(temp_name):
             os.unlink(temp_name)
+
+
+def build_static_data(workbook: Path | str = DEFAULT_WORKBOOK, output: Path | str = OUTPUT) -> dict:
+    days, warnings = load_days(workbook)
+    data = dashboard_data(days, warnings, source_name=Path(workbook).name)
+    write_dashboard_json(data, output)
     return data
 
 

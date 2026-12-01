@@ -23,7 +23,7 @@ Open `http://127.0.0.1:5000`. The local Flask app reads the workbook when servin
 
 ## GitHub Pages
 
-GitHub Pages serves the static app from `docs/`; `docs/data/dashboard.json` is built from the `Days` worksheet. Run `python build_dashboard.py` after changing the workbook, then commit the generated JSON with the app changes. The GitHub Actions workflow deploys `docs/` on pushes to `main`.
+GitHub Pages serves the static app from `docs/`; `docs/data/dashboard.json` is built from the `Days` worksheet. When the Flask app refresh detects workbook changes, it also updates this JSON file. The GitHub Actions workflow rebuilds the file before deploying `docs/` on pushes to `main`.
 
 ## Dashboard sections
 
