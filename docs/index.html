@@ -38,10 +38,10 @@
             </div>
             <div class="metric-grid" id="overview-metrics"></div>
             <div class="chart-grid">
-                <article class="panel chart-panel"><div class="panel-heading"><div><h3>Field days by season</h3></div></div><div class="chart-wrap"><canvas id="season-chart" aria-label="Field day count by year"></canvas></div></article>
-                <article class="panel chart-panel"><div class="panel-heading"><div><h3>Top Elo ratings</h3></div></div><div class="chart-wrap"><canvas id="overview-elo-chart" aria-label="Top player Elo ratings"></canvas></div></article>
+                <article class="panel chart-panel"><div class="panel-heading"><div><h3>Top Elo Ratings</h3></div><button class="text-button" data-go="rankings">Elo Rankings →</button></div><div class="chart-wrap"><canvas id="overview-elo-chart" aria-label="Top player Elo ratings"></canvas></div></article>
+                <article class="panel chart-panel overview-duos"><div class="panel-heading"><div><h3>Best Duos (5+ Days)</h3></div><button class="text-button" data-go="chemistry">Teammates →</button></div><div id="best-duos-list" class="duo-list"></div></article>
             </div>
-            <article class="panel recent-panel"><div class="panel-heading"><div><h3>Recent field days</h3></div><button class="text-button" data-go="history">Full history →</button></div><div class="table-scroll"><table id="recent-table"></table></div></article>
+            <article class="panel recent-panel"><div class="panel-heading"><div><h3>Recent Field Days</h3></div><button class="text-button" data-go="history">Full History →</button></div><div class="table-scroll"><table id="recent-table"></table></div></article>
         </section>
 
         <section id="players" class="view">
@@ -64,7 +64,7 @@
         </section>
 
         <section id="chemistry" class="view">
-            <div class="section-heading"><div><h2>Teammate Combinations</h2><p class="section-note">Pair win rate is shown with the sample size so small samples are easy to spot.</p></div><label class="filter-control">Season <select class="season-select" id="chemistry-season"></select></label></div>
+            <div class="section-heading"><div><h2>Teammate Combinations</h2><p class="section-note">Pair win rate is shown with the sample size.</p></div><label class="filter-control">Season <select class="season-select" id="chemistry-season"></select></label></div>
             <div class="toolbar"><label class="filter-control">Minimum Days Together <select id="chemistry-min"><option value="1">1+</option><option value="2" selected>2+</option><option value="3">3+</option><option value="5">5+</option></select></label><input id="chemistry-search" class="search-input" type="search" placeholder="Find A Player" aria-label="Find a player"></div>
             <article class="panel table-panel"><div class="table-scroll"><table id="chemistry-table"></table></div></article>
         </section>

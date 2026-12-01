@@ -1,11 +1,13 @@
 const state = { data: null, activeGameType: null, charts: {}, tableSorts: {}, eloSelectedPlayers: [] };
 const COLORS = { green: '#367b5e', dark: '#245d49', orange: '#d56e3d', pale: '#bdd7c5', red: '#cc7358', grid: '#e8ece8' };
 const GAME_NAMES = { "PK's": 'Penalty Kicks', 'Cross': 'Cross Game', 'P&F': 'Power & Finesse', 'A/D': 'Attack/Defense', "FK's": 'Free Kicks', 'SS': 'Short Side' };
+const GAME_TYPE_ORDER = ["PK's", 'Cross', 'A/D', 'P&F', "FK's", 'SS'];
 const ELO_COLORS = ['#367b5e', '#d56e3d', '#4b78a8', '#9c6bb1', '#c49a24', '#328b8b', '#bd5964', '#788c45', '#6c6a9e', '#cc854a', '#43885f', '#a7558a', '#557a9d', '#8a774b', '#627c73'];
 
 async function loadDashboard() {
     const status = document.getElementById('source-status');
     const button = document.getElementById('refresh-button');
+    status.hidden = false;
     status.textContent = 'Loading Data…';
     button.disabled = true;
     try {
@@ -16,11 +18,8 @@ async function loadDashboard() {
         state.data = result;
         initializeFilters();
         renderAll();
-        const warningRows = result.warnings?.length || 0;
-        const loaded = result.metadata.generated_at ? new Date(result.metadata.generated_at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
-        status.textContent = `${result.summary.days} Field Days · Updated ${loaded}`;
         renderWarnings();
-        if (warningRows) status.title = `${warningRows} record(s) need review`;
+        status.hidden = true;
     } catch (error) {
         status.textContent = 'Could Not Load the Data';
         const banner = document.getElementById('quality-banner');
@@ -46,7 +45,7 @@ function initializeFilters() {
 
     const gameWrap = document.getElementById('game-type-buttons');
     gameWrap.replaceChildren();
-    const types = state.data.metadata.game_types || [];
+    const types = orderedGameTypes(state.data.metadata.game_types || []);
     state.activeGameType = types[0] || null;
     types.forEach((type, index) => {
         const button = document.createElement('button');
@@ -64,6 +63,15 @@ function initializeFilters() {
 
 function scopeFor(id) { return document.getElementById(id)?.value || 'all'; }
 function scoped(key, selectorId) { return state.data[key]?.[scopeFor(selectorId)] || []; }
+function orderedGameTypes(types) {
+    return types.slice().sort((left, right) => {
+        const leftIndex = GAME_TYPE_ORDER.indexOf(left);
+        const rightIndex = GAME_TYPE_ORDER.indexOf(right);
+        return (leftIndex < 0 ? GAME_TYPE_ORDER.length : leftIndex) -
+            (rightIndex < 0 ? GAME_TYPE_ORDER.length : rightIndex) ||
+            left.localeCompare(right, undefined, { sensitivity: 'base' });
+    });
+}
 function statPct(wins, losses, ties = 0) {
     const total = wins + losses + ties;
     return total ? `${((wins + ties / 2) / total * 100).toFixed(1)}%` : '—';
@@ -138,12 +146,140 @@ function compareCells(left, right) {
     return left.localeCompare(right, undefined, { numeric: true, sensitivity: 'base' });
 }
 
-function metricCard(label, value, meta) {
-    const card = document.createElement('article'); card.className = 'metric-card';
-    const name = document.createElement('div'); name.className = 'metric-label'; name.textContent = label;
+function metricCard(label, value, meta, navigation = null) {
+    const card = document.createElement('article');
+    card.className = navigation ? 'metric-card navigable-metric-card' : 'metric-card';
+    if (navigation) {
+        const header = document.createElement('div');
+        header.className = 'metric-card-header';
+        const name = document.createElement('div');
+        name.className = 'metric-label';
+        name.textContent = label;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'text-button';
+        button.dataset.go = navigation.view;
+        button.textContent = navigation.label;
+        header.append(name, button);
+        card.append(header);
+    } else {
+        const name = document.createElement('div');
+        name.className = 'metric-label';
+        name.textContent = label;
+        card.append(name);
+    }
     const number = document.createElement('div'); number.className = 'metric-value'; number.textContent = value;
     const note = document.createElement('div'); note.className = 'metric-meta'; note.textContent = meta;
-    card.append(name, number, note); return card;
+    card.append(number, note);
+    return card;
+}
+
+function awardsOverviewCard(mvp, clown) {
+    const card = document.createElement('article');
+    card.className = 'metric-card awards-metric-card';
+    const header = document.createElement('div');
+    header.className = 'metric-card-header';
+    const name = document.createElement('div');
+    name.className = 'metric-label';
+    name.textContent = 'Top Awards';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'text-button';
+    button.dataset.go = 'awards';
+    button.textContent = 'All Awards →';
+    header.append(name, button);
+    const lines = document.createElement('div');
+    lines.className = 'award-lines';
+    const mvpLine = document.createElement('div');
+    mvpLine.textContent = mvp
+        ? `MVP: ${mvp.name} (${mvp.awards}, ${(mvp.rate * 100).toFixed(1)}%)`
+        : 'MVP: —';
+    const clownLine = document.createElement('div');
+    clownLine.textContent = clown
+        ? `Clown: ${clown.name} (${clown.awards}, ${(clown.rate * 100).toFixed(1)}%)`
+        : 'Clown: —';
+    lines.append(mvpLine, clownLine);
+    card.append(header, lines);
+    return card;
+}
+
+function pairGameWinPct(pair, season) {
+    let wins = 0;
+    let losses = 0;
+    const days = season === 'all'
+        ? state.data.days
+        : state.data.days.filter(day => String(day.year) === season);
+    for (const day of days) {
+        const team1 = day.teams.team1;
+        const team2 = day.teams.team2;
+        const pairOnTeam1 = team1.includes(pair.player1) && team1.includes(pair.player2);
+        const pairOnTeam2 = team2.includes(pair.player1) && team2.includes(pair.player2);
+        if (!pairOnTeam1 && !pairOnTeam2) continue;
+        for (const game of day.games) {
+            if (!game.winner) continue;
+            if (pairOnTeam1) {
+                wins += game.winner === 1;
+                losses += game.winner === 2;
+            } else {
+                wins += game.winner === 2;
+                losses += game.winner === 1;
+            }
+        }
+    }
+    const total = wins + losses;
+    return total ? wins / total : null;
+}
+
+function renderBestDuos(season) {
+    const container = document.getElementById('best-duos-list');
+    container.replaceChildren();
+    const pairs = (state.data.chemistry[season] || [])
+        .filter(pair => pair.days_together >= 5)
+        .map(pair => ({
+            ...pair,
+            game_pct: pairGameWinPct(pair, season),
+        }))
+        .filter(pair => pair.game_pct !== null)
+        .sort((left, right) =>
+            ((right.win_pct || 0) + (right.game_pct || 0)) -
+            ((left.win_pct || 0) + (left.game_pct || 0)) ||
+            (right.days_together - left.days_together) ||
+            `${left.player1} ${left.player2}`.localeCompare(`${right.player1} ${right.player2}`)
+        )
+        .slice(0, 5);
+    if (!pairs.length) {
+        const empty = document.createElement('div');
+        empty.className = 'duo-empty';
+        empty.textContent = 'No pairs have 5+ days together.';
+        container.append(empty);
+        return;
+    }
+    pairs.forEach((pair, index) => {
+        const row = document.createElement('div');
+        row.className = 'duo-row';
+        const rank = document.createElement('span');
+        rank.className = 'duo-rank';
+        rank.textContent = index + 1;
+        const names = document.createElement('div');
+        names.className = 'duo-names';
+        const nameText = document.createElement('span');
+        nameText.textContent = `${pair.player1} & ${pair.player2}`;
+        const percentages = document.createElement('span');
+        percentages.className = 'duo-percentages';
+        percentages.textContent = `${pair.days_together} Days · Day ${(pair.win_pct * 100).toFixed(1)}% · Game ${(pair.game_pct * 100).toFixed(1)}%`;
+        names.append(nameText, percentages);
+        row.append(rank, names);
+        container.append(row);
+    });
+}
+
+function topChartRows(rows, value, limit = rows.length) {
+    return rows.slice()
+        .sort((left, right) =>
+            (value(right) ?? 0) - (value(left) ?? 0) ||
+            left.name.localeCompare(right.name, undefined, { sensitivity: 'base' })
+        )
+        .slice(0, limit);
 }
 
 function renderOverview() {
@@ -152,30 +288,21 @@ function renderOverview() {
     const playerCount = new Set(days.flatMap(day => [...day.teams.team1, ...day.teams.team2])).size;
     const gameEntries = days.reduce((sum, day) => sum + day.games.length, 0);
     const scopedAwards = state.data.awards[season] || state.data.awards.all;
-    const mvpCount = (scopedAwards.mvp || []).reduce((sum, row) => sum + row.awards, 0);
     const metrics = document.getElementById('overview-metrics'); metrics.replaceChildren(
         metricCard('Field Days', days.length, season === 'all' ? 'All Recorded Seasons' : `${season} Season`),
-        metricCard('Players', playerCount, 'Unique Players in This Period'),
-        metricCard('Game Entries', gameEntries, 'Recorded Across Selected Field Days'),
-        metricCard('MVP Awards', mvpCount, 'Awards Recorded for This Period'),
+        metricCard('Game Entries', gameEntries, 'Across Selected Field Days', { view: 'game-types', label: 'Game Types →' }),
+        metricCard('Players', playerCount, 'Unique Players in This Period', { view: 'players', label: 'Player Stats →' }),
+        awardsOverviewCard(scopedAwards.mvp?.[0], scopedAwards.clown?.[0]),
     );
-    const years = state.data.metadata.years;
-    const yearlyDays = years.map(year => {
-        const subset = state.data.days.filter(day => day.year === year);
-        return { year, days: subset.length };
-    });
-    drawChart('season-chart', 'bar', {
-        labels: yearlyDays.map(row => String(row.year)),
-        datasets: [{ label: 'Field days', data: yearlyDays.map(row => row.days), backgroundColor: COLORS.green, borderRadius: 5 }],
-    }, { responsive: true, maintainAspectRatio: false, scales: { x: { grid: { display: false } }, y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: COLORS.grid } } } });
-    const rankings = (state.data.rankings[season] || []).slice(0, 8).reverse();
+    const rankings = topChartRows(state.data.rankings[season] || [], row => row.score, 8);
     drawChart('overview-elo-chart', 'bar', { labels: rankings.map(row => row.name), datasets: [{ label: 'Elo', data: rankings.map(row => row.score), backgroundColor: COLORS.dark, borderRadius: 5 }] }, horizontalOptions());
+    renderBestDuos(season);
     renderHistoryTable('recent-table', days.slice().sort((a, b) => b.date.localeCompare(a.date) || b.excel_row - a.excel_row).slice(0, 5));
 }
 
 function renderPlayerStats() {
     const rows = scoped('stats', 'players-season');
-    const types = state.data.metadata.game_types;
+    const types = orderedGameTypes(state.data.metadata.game_types);
     const headers = ['Player', 'Days', 'Days %', 'Games', 'Games %', ...types.flatMap(type => [`${type}`, `${type} %`]), 'MVP', 'Clown'];
     const values = rows.map(row => [
         row.name,
@@ -195,8 +322,9 @@ function renderRankings() {
     renderTable('rankings-table', ['Rank', 'Player', 'Elo rating', 'Average opponent Elo', 'Days record', 'Day %', 'Game %', 'MVP', 'Clown', 'Field days'], rows.map(row => [row.rank, row.name, row.score.toFixed(1), row.average_opponent_rating, row.day_record, `${row.day_pct.toFixed(1)}%`, `${row.game_pct.toFixed(1)}%`, row.mvp, row.clown, row.days_played]));
     const available = new Set(rows.map(row => row.name));
     state.eloSelectedPlayers = state.eloSelectedPlayers.filter(name => available.has(name));
-    const labels = rows.map(row => row.name);
-    drawChart('elo-chart', 'bar', { labels, datasets: [{ label: 'Elo rating', data: rows.map(row => row.score), backgroundColor: rows.map(row => state.eloSelectedPlayers.includes(row.name) ? COLORS.orange : COLORS.green), borderRadius: 5 }] }, {
+    const chartRows = topChartRows(rows, row => row.score);
+    const labels = chartRows.map(row => row.name);
+    drawChart('elo-chart', 'bar', { labels, datasets: [{ label: 'Elo rating', data: chartRows.map(row => row.score), backgroundColor: chartRows.map(row => state.eloSelectedPlayers.includes(row.name) ? COLORS.orange : COLORS.green), borderRadius: 5 }] }, {
         ...horizontalOptions(),
         onClick: (_event, activeElements, chart) => {
             if (!activeElements.length) return;
@@ -229,7 +357,7 @@ function renderGameType() {
     const type = state.activeGameType;
     const players = (scoped('game_types', 'game-season').find(item => item.type === type)?.players) || [];
     renderTable('game-table', ['Player', 'Games', 'Overall Record', 'Win %', 'Matchups', 'Matchup Record', 'Matchup %'], players.map(row => [row.name, row.games, row.overall_record, pct(row.win_pct), row.matchups, row.matchup_record, pct(row.matchup_pct)]));
-    const top = players.slice(0, 12).reverse();
+    const top = topChartRows(players, row => row.matchup_pct, 12);
     drawChart('game-chart', 'bar', { labels: top.map(row => row.name), datasets: [{ label: `${GAME_NAMES[type] || type || 'Game'} matchup win %`, data: top.map(row => row.matchup_pct === null ? 0 : row.matchup_pct * 100), backgroundColor: COLORS.orange, borderRadius: 5 }] }, { ...horizontalOptions(), scales: { ...horizontalOptions().scales, x: { ...horizontalOptions().scales.x, max: 100, ticks: { callback: value => `${value}%` } } } });
 }
 
@@ -268,7 +396,7 @@ function renderAwards() {
     const awards = state.data.awards[season] || { mvp: [], clown: [] };
     for (const kind of ['mvp', 'clown']) {
         const rows = awards[kind] || [];
-        const chartRows = rows.slice(0, 10).reverse();
+        const chartRows = topChartRows(rows, row => row.awards, 10);
         drawChart(`${kind}-chart`, 'bar', { labels: chartRows.map(row => row.name), datasets: [{ label: 'Awards', data: chartRows.map(row => row.awards), backgroundColor: kind === 'mvp' ? COLORS.green : COLORS.orange, borderRadius: 5 }] }, horizontalOptions());
         renderTable(`${kind}-table`, ['Player', 'Awards', 'Award %'], rows.map(row => [row.name, row.awards, pct(row.rate)]));
     }
@@ -309,7 +437,10 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.nav-btn').forEach(item => item.classList.toggle('active', item === button));
         document.querySelectorAll('.view').forEach(view => view.classList.toggle('active', view.id === button.dataset.view));
     }));
-    document.querySelectorAll('[data-go]').forEach(button => button.addEventListener('click', () => document.querySelector(`[data-view="${button.dataset.go}"]`)?.click()));
+    document.addEventListener('click', event => {
+        const button = event.target.closest('[data-go]');
+        if (button) document.querySelector(`[data-view="${button.dataset.go}"]`)?.click();
+    });
     for (const id of ['overview-season', 'players-season', 'rankings-season', 'game-season', 'chemistry-season', 'awards-season', 'history-season']) {
         document.getElementById(id).addEventListener('change', renderAll);
     }
