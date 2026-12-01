@@ -104,6 +104,22 @@ def _key(game_type: str) -> str:
     return "".join(char.lower() for char in game_type if char.isalnum())
 
 
+def _elo_performance_rating(rating: float, stat: dict, average_opponent: float) -> float:
+    """Apply the shared performance blend used for current and historical Elo."""
+    days_played = stat["days_played"]
+    games_played = stat["game_wins"] + stat["game_losses"]
+    day_pct = (stat["day_wins"] + 2.5) / (days_played + 5)
+    game_pct = (stat["game_wins"] + 5) / (games_played + 10)
+    mvp_rate = stat["mvp"] / days_played
+    clown_rate = stat["clown"] / days_played
+    confidence = min(days_played / 10, 1)
+    expected_game_pct = 1 / (1 + 10 ** ((average_opponent - rating) / 400))
+    adjustment = (day_pct - 0.5) * 200
+    adjustment += (game_pct - expected_game_pct) * 160
+    adjustment += (mvp_rate - clown_rate) * 100
+    return rating + confidence * adjustment * 3.0
+
+
 def game_type_stats(days: list[dict]) -> list[dict]:
     stats = defaultdict(lambda: defaultdict(lambda: defaultdict(int)))
     for day in days:
@@ -231,19 +247,8 @@ def elo_rankings(days: list[dict], *, k_factor: int = DEFAULT_K) -> list[dict]:
 
         for name in team1 + team2:
             stat = player_stats[name]
-            history_days = stat["days_played"]
-            history_games = stat["game_wins"] + stat["game_losses"]
-            history_day_pct = (stat["day_wins"] + 2.5) / (history_days + 5)
-            history_game_pct = (stat["game_wins"] + 5) / (history_games + 10)
-            history_mvp_rate = stat["mvp"] / history_days
-            history_clown_rate = stat["clown"] / history_days
-            confidence = min(history_days / 10, 1)
             average_opponent = sum(opponents[name]) / len(opponents[name]) if opponents[name] else INITIAL_ELO
-            expected_game_pct = 1 / (1 + 10 ** ((average_opponent - ratings[name]) / 400))
-            day_adjustment = (history_day_pct - 0.5) * 200
-            game_adjustment = (history_game_pct - expected_game_pct) * 160
-            award_adjustment = (history_mvp_rate - history_clown_rate) * 100
-            history_rating = ratings[name] + confidence * (day_adjustment + game_adjustment + award_adjustment) * 3.0
+            history_rating = _elo_performance_rating(ratings[name], stat, average_opponent)
             history[name].append({"day": day_number, "day_id": day["id"], "date": day["date"], "rating": round(history_rating, 1)})
 
     rows = []
@@ -254,13 +259,8 @@ def elo_rankings(days: list[dict], *, k_factor: int = DEFAULT_K) -> list[dict]:
         game_pct = (stat["game_wins"] + 5) / (games_played + 10)
         mvp_rate = stat["mvp"] / days_played if days_played else 0
         clown_rate = stat["clown"] / days_played if days_played else 0
-        confidence = min(days_played / 10, 1)
         average_opponent = sum(opponents[name]) / len(opponents[name]) if opponents[name] else INITIAL_ELO
-        expected_game_pct = 1 / (1 + 10 ** ((average_opponent - ratings[name]) / 400))
-        day_adjustment = (day_pct - 0.5) * 200
-        game_adjustment = (game_pct - expected_game_pct) * 160
-        award_adjustment = (mvp_rate - clown_rate) * 100
-        rating = ratings[name] + confidence * (day_adjustment + game_adjustment + award_adjustment) * 3.0
+        rating = _elo_performance_rating(ratings[name], stat, average_opponent)
         rows.append({
             "name": name,
             "score": round(rating, 1),
