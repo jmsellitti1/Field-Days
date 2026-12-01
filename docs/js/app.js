@@ -6,7 +6,7 @@ const ELO_COLORS = ['#367b5e', '#d56e3d', '#4b78a8', '#9c6bb1', '#c49a24', '#328
 async function loadDashboard() {
     const status = document.getElementById('source-status');
     const button = document.getElementById('refresh-button');
-    status.textContent = 'Loading data…';
+    status.textContent = 'Loading Data…';
     button.disabled = true;
     try {
         const response = await fetch(`data/dashboard.json?refresh=${Date.now()}`, { cache: 'no-store' });
@@ -18,12 +18,11 @@ async function loadDashboard() {
         renderAll();
         const warningRows = result.warnings?.length || 0;
         const loaded = result.metadata.generated_at ? new Date(result.metadata.generated_at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
-        status.textContent = `${result.summary.days} field days · updated ${loaded}`;
-        document.getElementById('footer-source').textContent = `Source: ${result.metadata.source} · ${result.metadata.source_sheet} worksheet`;
+        status.textContent = `${result.summary.days} Field Days · Updated ${loaded}`;
         renderWarnings();
         if (warningRows) status.title = `${warningRows} record(s) need review`;
     } catch (error) {
-        status.textContent = 'Could not load the data';
+        status.textContent = 'Could Not Load the Data';
         const banner = document.getElementById('quality-banner');
         banner.hidden = false;
         banner.textContent = error.message;
@@ -35,14 +34,14 @@ async function loadDashboard() {
 function initializeFilters() {
     const years = state.data.metadata.years || [];
     for (const select of document.querySelectorAll('.season-select')) {
-        select.replaceChildren(new Option('All time', 'all'));
+        select.replaceChildren(new Option('All Time', 'all'));
         years.forEach(year => select.add(new Option(String(year), String(year))));
     }
     const overview = document.getElementById('overview-season');
-    overview.replaceChildren(new Option('All time', 'all'));
+    overview.replaceChildren(new Option('All Time', 'all'));
     years.forEach(year => overview.add(new Option(String(year), String(year))));
     const player = document.getElementById('history-player');
-    player.replaceChildren(new Option('All players', ''));
+    player.replaceChildren(new Option('All Players', ''));
     state.data.metadata.players.forEach(name => player.add(new Option(name, name)));
 
     const gameWrap = document.getElementById('game-type-buttons');
@@ -155,10 +154,10 @@ function renderOverview() {
     const scopedAwards = state.data.awards[season] || state.data.awards.all;
     const mvpCount = (scopedAwards.mvp || []).reduce((sum, row) => sum + row.awards, 0);
     const metrics = document.getElementById('overview-metrics'); metrics.replaceChildren(
-        metricCard('Field days', days.length, season === 'all' ? 'All recorded seasons' : `${season} season`),
-        metricCard('Players', playerCount, 'Unique players in this period'),
-        metricCard('Game entries', gameEntries, 'Recorded across selected field days'),
-        metricCard('MVP awards', mvpCount, 'Awards recorded for this period'),
+        metricCard('Field Days', days.length, season === 'all' ? 'All Recorded Seasons' : `${season} Season`),
+        metricCard('Players', playerCount, 'Unique Players in This Period'),
+        metricCard('Game Entries', gameEntries, 'Recorded Across Selected Field Days'),
+        metricCard('MVP Awards', mvpCount, 'Awards Recorded for This Period'),
     );
     const years = state.data.metadata.years;
     const yearlyDays = years.map(year => {
@@ -281,7 +280,7 @@ function renderWarnings() {
     banner.replaceChildren();
     if (!warnings.length) { banner.hidden = true; return; }
     banner.hidden = false;
-    const title = document.createElement('strong'); title.textContent = `${warnings.length} record${warnings.length === 1 ? '' : 's'} need a data check`;
+    const title = document.createElement('strong'); title.textContent = `${warnings.length} Record${warnings.length === 1 ? '' : 's'} Need a Data Check`;
     const list = document.createElement('ul');
     warnings.forEach(item => item.messages.forEach(message => {
         const li = document.createElement('li'); li.textContent = `${item.date} (${item.day_id}): ${message}`; list.append(li);
