@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f4f5f2">
     <title>Field Days | Stats</title>
+    <link rel="icon" href="favicon.ico">
     <link rel="stylesheet" href="css/style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
     <script src="js/app.js" defer></script>
 </head>
 <body>
     <header class="site-header">
-        <div class="brand-mark" aria-hidden="true">FD</div>
+        <img class="brand-logo" src="favicon.ico" alt="Field Days">
         <div class="brand-copy">
-            <p class="eyebrow">THE FIELD DAYS ARCHIVE</p>
             <h1>Field Days</h1>
         </div>
         <div class="header-actions"><div class="source-status" id="source-status">Loading data…</div><button class="refresh-button" id="refresh-button" type="button">Refresh data</button></div>
@@ -23,62 +23,63 @@
         <section id="quality-banner" class="quality-banner" hidden aria-live="polite"></section>
         <nav class="main-nav" aria-label="Dashboard sections">
             <button class="nav-btn active" data-view="overview">Overview</button>
-            <button class="nav-btn" data-view="players">Player stats</button>
-            <button class="nav-btn" data-view="rankings">Elo rankings</button>
-            <button class="nav-btn" data-view="game-types">Game types</button>
+            <button class="nav-btn" data-view="players">Player Stats</button>
+            <button class="nav-btn" data-view="game-types">Game Types</button>
+            <button class="nav-btn" data-view="rankings">Elo Rankings</button>
             <button class="nav-btn" data-view="chemistry">Teammates</button>
-            <button class="nav-btn" data-view="history">Game history</button>
+            <button class="nav-btn" data-view="history">Game History</button>
             <button class="nav-btn" data-view="awards">Awards</button>
         </nav>
 
         <section id="overview" class="view active">
             <div class="section-heading">
-                <div><p class="eyebrow">THE BIG PICTURE</p><h2>Season at a glance</h2></div>
+                <div><h2>Overview</h2></div>
                 <label class="filter-control">Season <select id="overview-season"></select></label>
             </div>
             <div class="metric-grid" id="overview-metrics"></div>
             <div class="chart-grid">
-                <article class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">RESULTS</p><h3>Day wins by season</h3></div></div><div class="chart-wrap"><canvas id="season-chart" aria-label="Day wins and losses by season"></canvas></div></article>
-                <article class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">CURRENT FORM</p><h3>Top Elo ratings</h3></div></div><div class="chart-wrap"><canvas id="overview-elo-chart" aria-label="Top player Elo ratings"></canvas></div></article>
+                <article class="panel chart-panel"><div class="panel-heading"><div><h3>Field days by season</h3></div></div><div class="chart-wrap"><canvas id="season-chart" aria-label="Field day count by year"></canvas></div></article>
+                <article class="panel chart-panel"><div class="panel-heading"><div><h3>Top Elo ratings</h3></div></div><div class="chart-wrap"><canvas id="overview-elo-chart" aria-label="Top player Elo ratings"></canvas></div></article>
             </div>
-            <article class="panel recent-panel"><div class="panel-heading"><div><p class="eyebrow">LATEST RECORDS</p><h3>Recent field days</h3></div><button class="text-button" data-go="history">Full history →</button></div><div class="table-scroll"><table id="recent-table"></table></div></article>
+            <article class="panel recent-panel"><div class="panel-heading"><div><h3>Recent field days</h3></div><button class="text-button" data-go="history">Full history →</button></div><div class="table-scroll"><table id="recent-table"></table></div></article>
         </section>
 
         <section id="players" class="view">
-            <div class="section-heading"><div><p class="eyebrow">PLAYER PERFORMANCE</p><h2>Player stats</h2><p class="section-note">Game-type records count the individual sets played inside each series.</p></div><label class="filter-control">Season <select class="season-select" id="players-season"></select></label></div>
+            <div class="section-heading"><div><h2>Player stats</h2><p class="section-note">Game-type records count the wins and losses in the score entered for each matchup.</p></div><label class="filter-control">Season <select class="season-select" id="players-season"></select></label></div>
             <article class="panel table-panel"><div class="table-scroll"><table id="player-stats-table"></table></div></article>
         </section>
 
         <section id="rankings" class="view">
-            <div class="section-heading"><div><p class="eyebrow">TEAM RESULTS, PLAYER RATINGS</p><h2>Elo rankings</h2><p class="section-note">Starts at 1500. Each field-day result updates the roster ratings using the teams’ average Elo.</p></div><label class="filter-control">Season <select class="season-select" id="rankings-season"></select></label></div>
-            <article class="panel chart-panel"><div class="chart-wrap chart-wrap-tall"><canvas id="elo-chart" aria-label="Player Elo ranking chart"></canvas></div></article>
+            <div class="section-heading"><div><h2>Elo Rankings</h2><p class="section-note">Combines opponent-adjusted Elo with field-day results, in-game scores, awards, and participation.</p></div><label class="filter-control">Season <select class="season-select" id="rankings-season"></select></label></div>
+            <article class="panel chart-panel"><div class="panel-heading"><div><h3>Click bars to compare rating history</h3></div></div><div class="chart-wrap chart-wrap-tall"><canvas id="elo-chart" aria-label="Click players to add or remove their Elo history below"></canvas></div></article>
+            <article class="panel chart-panel"><div class="panel-heading"><div><h3 id="elo-history-title">Select players from the chart above</h3></div><div class="history-actions"><button class="text-button" id="elo-select-all" type="button">Select all</button><button class="text-button" id="elo-deselect-all" type="button">Deselect all</button></div></div><div class="chart-wrap"><canvas id="elo-history-chart" aria-label="Elo rating history for selected players"></canvas></div></article>
             <article class="panel table-panel"><div class="table-scroll"><table id="rankings-table"></table></div></article>
         </section>
 
         <section id="game-types" class="view">
-            <div class="section-heading"><div><p class="eyebrow">SERIES AND SETS</p><h2>Game-type stats</h2><p class="section-note">Series record counts each matchup once; set record counts the scores in parentheses.</p></div><label class="filter-control">Season <select class="season-select" id="game-season"></select></label></div>
+            <div class="section-heading"><div><h2>Game-type stats</h2><p class="section-note">Overall records total wins and losses from each minigame's score; matchup records count each entry once.</p></div><label class="filter-control">Season <select class="season-select" id="game-season"></select></label></div>
             <div id="game-type-buttons" class="choice-row"></div>
             <article class="panel chart-panel"><div class="chart-wrap"><canvas id="game-chart" aria-label="Game type player win percentages"></canvas></div></article>
             <article class="panel table-panel"><div class="table-scroll"><table id="game-table"></table></div></article>
         </section>
 
         <section id="chemistry" class="view">
-            <div class="section-heading"><div><p class="eyebrow">ROSTER COMBINATIONS</p><h2>Teammates</h2><p class="section-note">Pair win rate is shown with the sample size so small samples are easy to spot.</p></div><label class="filter-control">Season <select class="season-select" id="chemistry-season"></select></label></div>
+            <div class="section-heading"><div><h2>Teammate Combinations</h2><p class="section-note">Pair win rate is shown with the sample size so small samples are easy to spot.</p></div><label class="filter-control">Season <select class="season-select" id="chemistry-season"></select></label></div>
             <div class="toolbar"><label class="filter-control">Minimum days together <select id="chemistry-min"><option value="1">1+</option><option value="2" selected>2+</option><option value="3">3+</option><option value="5">5+</option></select></label><input id="chemistry-search" class="search-input" type="search" placeholder="Find a player" aria-label="Find a player"></div>
             <article class="panel table-panel"><div class="table-scroll"><table id="chemistry-table"></table></div></article>
         </section>
 
         <section id="history" class="view">
-            <div class="section-heading"><div><p class="eyebrow">EVERY RECORDED MATCHUP</p><h2>Game history</h2></div><div class="filter-pair"><label class="filter-control">Season <select class="season-select" id="history-season"></select></label><label class="filter-control">Player <select id="history-player"><option value="">All players</option></select></label></div></div>
+            <div class="section-heading"><div><h2>Game history</h2></div><div class="filter-pair"><label class="filter-control">Season <select class="season-select" id="history-season"></select></label><label class="filter-control">Player <select id="history-player"><option value="">All players</option></select></label></div></div>
             <div class="toolbar"><input id="history-search" class="search-input" type="search" placeholder="Search rosters, games, or awards" aria-label="Search game history"></div>
             <article class="panel table-panel"><div class="table-scroll"><table id="history-table"></table></div><p class="table-footnote">Rows with the same date are separate field-day records.</p></article>
         </section>
 
         <section id="awards" class="view">
-            <div class="section-heading"><div><p class="eyebrow">RECOGNITION</p><h2>Awards</h2></div><label class="filter-control">Season <select class="season-select" id="awards-season"></select></label></div>
+            <div class="section-heading"><div><h2>Awards</h2></div><label class="filter-control">Season <select class="season-select" id="awards-season"></select></label></div>
             <div class="chart-grid">
-                <article class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">BEST FIELD DAY</p><h3>MVP awards</h3></div></div><div class="chart-wrap"><canvas id="mvp-chart"></canvas></div><div class="table-scroll"><table id="mvp-table"></table></div></article>
-                <article class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">THE OTHER TROPHY</p><h3>Clown of the Match</h3></div></div><div class="chart-wrap"><canvas id="clown-chart"></canvas></div><div class="table-scroll"><table id="clown-table"></table></div></article>
+                <article class="panel chart-panel"><div class="panel-heading"><div><h3>MVP awards</h3></div></div><div class="chart-wrap"><canvas id="mvp-chart"></canvas></div><div class="table-scroll"><table id="mvp-table"></table></div></article>
+                <article class="panel chart-panel"><div class="panel-heading"><div><h3>Clown of the Match</h3></div></div><div class="chart-wrap"><canvas id="clown-chart"></canvas></div><div class="table-scroll"><table id="clown-table"></table></div></article>
             </div>
         </section>
 

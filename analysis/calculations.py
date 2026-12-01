@@ -30,10 +30,10 @@ def player_stats(days: list[dict]) -> list[dict]:
     game_types = sorted({game["type"] for day in days for game in day["games"]}, key=str.casefold)
     for stat in players.values():
         for game_type in game_types:
-            stat[f"type:{game_type}:sets_for"] = 0
-            stat[f"type:{game_type}:sets_against"] = 0
-            stat[f"type:{game_type}:series_wins"] = 0
-            stat[f"type:{game_type}:series_losses"] = 0
+            stat[f"type:{game_type}:score_for"] = 0
+            stat[f"type:{game_type}:score_against"] = 0
+            stat[f"type:{game_type}:matchup_wins"] = 0
+            stat[f"type:{game_type}:matchup_losses"] = 0
 
     for day in days:
         t1, t2 = day["teams"]["team1"], day["teams"]["team2"]
@@ -53,16 +53,16 @@ def player_stats(days: list[dict]) -> list[dict]:
                     stat["day_ties"] += 1
 
         for game in day["games"]:
-            for team, sets_for, sets_against, won in (
-                (t1, game["team1_sets"], game["team2_sets"], game["winner"] == 1),
-                (t2, game["team2_sets"], game["team1_sets"], game["winner"] == 2),
+            for team, score_for, score_against, won in (
+                (t1, game["team1_score"], game["team2_score"], game["winner"] == 1),
+                (t2, game["team2_score"], game["team1_score"], game["winner"] == 2),
             ):
                 for name in team:
                     stat = players[name]
-                    stat[f"type:{game['type']}:sets_for"] += sets_for
-                    stat[f"type:{game['type']}:sets_against"] += sets_against
+                    stat[f"type:{game['type']}:score_for"] += score_for
+                    stat[f"type:{game['type']}:score_against"] += score_against
                     if game["winner"]:
-                        stat[f"type:{game['type']}:series_{'wins' if won else 'losses'}"] += 1
+                        stat[f"type:{game['type']}:matchup_{'wins' if won else 'losses'}"] += 1
 
         for award, award_key in (("mvp", "mvp_awards"), ("clown", "clown_awards")):
             name = day["awards"][award]
@@ -87,15 +87,15 @@ def player_stats(days: list[dict]) -> list[dict]:
             "clown": stat["clown_awards"],
         }
         for game_type in game_types:
-            sets_for = stat[f"type:{game_type}:sets_for"]
-            sets_against = stat[f"type:{game_type}:sets_against"]
-            series_wins = stat[f"type:{game_type}:series_wins"]
-            series_losses = stat[f"type:{game_type}:series_losses"]
+            score_for = stat[f"type:{game_type}:score_for"]
+            score_against = stat[f"type:{game_type}:score_against"]
+            matchup_wins = stat[f"type:{game_type}:matchup_wins"]
+            matchup_losses = stat[f"type:{game_type}:matchup_losses"]
             key = _key(game_type)
-            row[f"{key}_record"] = _record(sets_for, sets_against)
-            row[f"{key}_pct"] = _pct(sets_for, sets_against)
-            row[f"{key}_series_record"] = _record(series_wins, series_losses)
-            row[f"{key}_series_pct"] = _pct(series_wins, series_losses)
+            row[f"{key}_record"] = _record(score_for, score_against)
+            row[f"{key}_pct"] = _pct(score_for, score_against)
+            row[f"{key}_matchup_record"] = _record(matchup_wins, matchup_losses)
+            row[f"{key}_matchup_pct"] = _pct(matchup_wins, matchup_losses)
         rows.append(row)
     return sorted(rows, key=lambda row: row["name"].casefold())
 
@@ -110,32 +110,35 @@ def game_type_stats(days: list[dict]) -> list[dict]:
         t1, t2 = day["teams"]["team1"], day["teams"]["team2"]
         for game in day["games"]:
             for team, own, opposing, winner in (
-                (t1, game["team1_sets"], game["team2_sets"], game["winner"] == 1),
-                (t2, game["team2_sets"], game["team1_sets"], game["winner"] == 2),
+                (t1, game["team1_score"], game["team2_score"], game["winner"] == 1),
+                (t2, game["team2_score"], game["team1_score"], game["winner"] == 2),
             ):
                 for name in team:
                     row = stats[game["type"]][name]
-                    row["series_played"] += 1
-                    row["sets_for"] += own
-                    row["sets_against"] += opposing
+                    row["matchups"] += 1
+                    row["score_for"] += own
+                    row["score_against"] += opposing
                     if game["winner"]:
-                        row["series_wins" if winner else "series_losses"] += 1
+                        row["matchup_wins" if winner else "matchup_losses"] += 1
 
     output = []
     for game_type in sorted(stats, key=str.casefold):
         rows = []
         for name, stat in stats[game_type].items():
-            total = stat["sets_for"] + stat["sets_against"]
-            series_total = stat["series_wins"] + stat["series_losses"]
+            total = stat["score_for"] + stat["score_against"]
+            matchup_total = stat["matchup_wins"] + stat["matchup_losses"]
             rows.append({
                 "name": name,
-                "series_played": stat["series_played"],
-                "series_record": _record(stat["series_wins"], stat["series_losses"]),
-                "series_pct": round(stat["series_wins"] / series_total, 4) if series_total else None,
-                "sets_record": _record(stat["sets_for"], stat["sets_against"]),
-                "sets_pct": round(stat["sets_for"] / total, 4) if total else None,
+                "games": total,
+                "overall_record": _record(stat["score_for"], stat["score_against"]),
+                "win_pct": round(stat["score_for"] / total, 4) if total else None,
+                "matchups": stat["matchups"],
+                "matchup_record": _record(stat["matchup_wins"], stat["matchup_losses"]),
+                "matchup_pct": round(stat["matchup_wins"] / matchup_total, 4) if matchup_total else None,
+                "score_record": _record(stat["score_for"], stat["score_against"]),
+                "score_pct": round(stat["score_for"] / total, 4) if total else None,
             })
-        rows.sort(key=lambda row: (-(row["series_pct"] or 0), -row["series_played"], row["name"].casefold()))
+        rows.sort(key=lambda row: (-(row["matchup_pct"] or 0), -row["matchups"], row["name"].casefold()))
         output.append({"type": game_type, "players": rows})
     return output
 
@@ -177,16 +180,27 @@ def chemistry_stats(days: list[dict]) -> list[dict]:
 
 
 def elo_rankings(days: list[dict], *, k_factor: int = DEFAULT_K) -> list[dict]:
-    """Roster-adjusted Elo: 1500 start, K=24, field-day outcome only."""
+    """Restore the existing Field Days opponent-adjusted Elo and performance blend."""
     ratings: dict[str, float] = {}
+    player_stats: dict[str, dict] = {}
+    opponents: dict[str, list[float]] = defaultdict(list)
     history: dict[str, list[dict]] = defaultdict(list)
     chronological = sorted(days, key=lambda day: (day["date"], day["excel_row"]))
     for day_number, day in enumerate(chronological, 1):
         team1, team2 = day["teams"]["team1"], day["teams"]["team2"]
         for name in team1 + team2:
             ratings.setdefault(name, float(INITIAL_ELO))
+            player_stats.setdefault(name, {
+                "days_played": 0, "day_wins": 0, "day_losses": 0,
+                "game_wins": 0, "game_losses": 0, "mvp": 0, "clown": 0,
+            })
+            player_stats[name]["days_played"] += 1
         rating1 = sum(ratings[name] for name in team1) / len(team1)
         rating2 = sum(ratings[name] for name in team2) / len(team2)
+        for name in team1:
+            opponents[name].append(rating2)
+        for name in team2:
+            opponents[name].append(rating1)
         expected1 = 1 / (1 + 10 ** ((rating2 - rating1) / 400))
         score1, score2 = day["score"]["team1"], day["score"]["team2"]
         actual1 = 1 if score1 > score2 else 0 if score1 < score2 else 0.5
@@ -195,13 +209,75 @@ def elo_rankings(days: list[dict], *, k_factor: int = DEFAULT_K) -> list[dict]:
             ratings[name] += change / (len(team1) ** 0.5)
         for name in team2:
             ratings[name] -= change / (len(team2) ** 0.5)
+        if score1 != score2:
+            for name in team1:
+                player_stats[name]["day_wins" if score1 > score2 else "day_losses"] += 1
+            for name in team2:
+                player_stats[name]["day_wins" if score2 > score1 else "day_losses"] += 1
+
+        for game in day["games"]:
+            score1, score2 = game["team1_score"], game["team2_score"]
+            for name in team1:
+                player_stats[name]["game_wins"] += max(score1 - score2, 0)
+                player_stats[name]["game_losses"] += max(score2 - score1, 0)
+            for name in team2:
+                player_stats[name]["game_wins"] += max(score2 - score1, 0)
+                player_stats[name]["game_losses"] += max(score1 - score2, 0)
+
+        for award, field in (("mvp", "mvp"), ("clown", "clown")):
+            name = day["awards"][award]
+            if name in player_stats:
+                player_stats[name][field] += 1
+
         for name in team1 + team2:
-            history[name].append({"day_id": day["id"], "date": day["date"], "rating": round(ratings[name], 1)})
+            stat = player_stats[name]
+            history_days = stat["days_played"]
+            history_games = stat["game_wins"] + stat["game_losses"]
+            history_day_pct = (stat["day_wins"] + 2.5) / (history_days + 5)
+            history_game_pct = (stat["game_wins"] + 5) / (history_games + 10)
+            history_mvp_rate = stat["mvp"] / history_days
+            history_clown_rate = stat["clown"] / history_days
+            confidence = min(history_days / 10, 1)
+            average_opponent = sum(opponents[name]) / len(opponents[name]) if opponents[name] else INITIAL_ELO
+            expected_game_pct = 1 / (1 + 10 ** ((average_opponent - ratings[name]) / 400))
+            day_adjustment = (history_day_pct - 0.5) * 200
+            game_adjustment = (history_game_pct - expected_game_pct) * 160
+            award_adjustment = (history_mvp_rate - history_clown_rate) * 100
+            history_rating = ratings[name] + confidence * (day_adjustment + game_adjustment + award_adjustment) * 3.0
+            history[name].append({"day": day_number, "day_id": day["id"], "date": day["date"], "rating": round(history_rating, 1)})
 
     rows = []
-    for name, rating in ratings.items():
-        rows.append({"name": name, "rating": round(rating, 1), "days_played": len(history[name]), "history": history[name]})
-    rows.sort(key=lambda row: (-row["rating"], row["name"].casefold()))
+    for name, stat in player_stats.items():
+        days_played = stat["days_played"]
+        games_played = stat["game_wins"] + stat["game_losses"]
+        day_pct = (stat["day_wins"] + 2.5) / (days_played + 5)
+        game_pct = (stat["game_wins"] + 5) / (games_played + 10)
+        mvp_rate = stat["mvp"] / days_played if days_played else 0
+        clown_rate = stat["clown"] / days_played if days_played else 0
+        confidence = min(days_played / 10, 1)
+        average_opponent = sum(opponents[name]) / len(opponents[name]) if opponents[name] else INITIAL_ELO
+        expected_game_pct = 1 / (1 + 10 ** ((average_opponent - ratings[name]) / 400))
+        day_adjustment = (day_pct - 0.5) * 200
+        game_adjustment = (game_pct - expected_game_pct) * 160
+        award_adjustment = (mvp_rate - clown_rate) * 100
+        rating = ratings[name] + confidence * (day_adjustment + game_adjustment + award_adjustment) * 3.0
+        rows.append({
+            "name": name,
+            "score": round(rating, 1),
+            "rating": round(rating),
+            "average_opponent_rating": round(average_opponent),
+            "day_record": _record(stat["day_wins"], stat["day_losses"]),
+            "day_pct": round(day_pct * 100, 1),
+            "game_pct": round(game_pct * 100, 1),
+            "mvp_rate": round(mvp_rate * 100, 1),
+            "clown_rate": round(clown_rate * 100, 1),
+            "mvp": stat["mvp"],
+            "clown": stat["clown"],
+            "days": days_played,
+            "days_played": days_played,
+            "history": history[name],
+        })
+    rows.sort(key=lambda row: (-row["score"], row["name"].lower()))
     for rank, row in enumerate(rows, 1):
         row["rank"] = rank
     return rows

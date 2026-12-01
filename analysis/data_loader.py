@@ -93,13 +93,13 @@ def load_days(workbook: Path | str = DEFAULT_WORKBOOK) -> tuple[list[dict], list
             if not match:
                 raise DataValidationError(f"{day_id}: {column} has an invalid result: {value!r}.")
             game_type = match.group(1).strip()
-            set1, set2 = int(match.group(2)), int(match.group(3))
+            score1, score2 = int(match.group(2)), int(match.group(3))
             if not game_type:
                 raise DataValidationError(f"{day_id}: {column} is missing a game type.")
-            if set1 == set2:
-                day_warnings.append(f"{column} ({game_type}) is tied; series winner is unclear.")
+            if score1 == score2:
+                day_warnings.append(f"{column} ({game_type}) is tied; matchup winner is unclear.")
                 winner = 0
-            elif set1 > set2:
+            elif score1 > score2:
                 winner = 1
                 calculated_day_score[0] += 1
             else:
@@ -108,8 +108,8 @@ def load_days(workbook: Path | str = DEFAULT_WORKBOOK) -> tuple[list[dict], list
             games.append({
                 "type": game_type,
                 "column": str(column),
-                "team1_sets": set1,
-                "team2_sets": set2,
+                "team1_score": score1,
+                "team2_score": score2,
                 "winner": winner,
                 "raw": str(value).strip(),
             })
@@ -118,7 +118,7 @@ def load_days(workbook: Path | str = DEFAULT_WORKBOOK) -> tuple[list[dict], list
             day_warnings.append("No individual game results are entered.")
         if tuple(calculated_day_score) != day_score:
             day_warnings.append(
-                f"Score column is {day_score[0]}-{day_score[1]}, while the entered series results total "
+                f"Score column is {day_score[0]}-{day_score[1]}, while the game results total "
                 f"{calculated_day_score[0]}-{calculated_day_score[1]}."
             )
 
