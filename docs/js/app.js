@@ -1,5 +1,5 @@
 const state = { data: null, activeGameType: null, charts: {}, tableSorts: {}, eloSelectedPlayers: [] };
-const ELO_COLORS = ['#66859a', '#b18c5a', '#8e7c9f', '#758b7d', '#a76f65', '#7195a1', '#b39c70', '#7d7d9d', '#9c806e', '#6d8891', '#bb7d60', '#7f9679', '#9985a2', '#6c829e', '#af956a'];
+const ELO_COLORS = ['#2563eb', '#dc2626', '#059669', '#9333ea', '#d97706', '#0891b2', '#db2777', '#4f46e5', '#65a30d', '#c2410c', '#0f766e', '#a21caf', '#475569', '#b91c1c', '#1d4ed8'];
 const GAME_NAMES = { "PK's": 'Penalty Kicks', 'Cross': 'Cross Game', 'P&F': 'Power & Finesse', 'A/D': 'Attack/Defense', "FK's": 'Free Kicks', 'SS': 'Short Side' };
 const GAME_TYPE_ORDER = ["PK's", 'Cross', 'A/D', 'P&F', "FK's", 'SS'];
 
@@ -256,7 +256,7 @@ function renderBestDuos(season) {
     const container = document.getElementById('best-duos-list');
     container.replaceChildren();
     const pairs = (state.data.chemistry[season] || [])
-        .filter(pair => pair.days_together >= 5)
+        .filter(pair => pair.days_together >= 3)
         .map(pair => ({
             ...pair,
             ...pairGameStats(pair, season),
@@ -272,7 +272,7 @@ function renderBestDuos(season) {
     if (!pairs.length) {
         const empty = document.createElement('div');
         empty.className = 'duo-empty';
-        empty.textContent = 'No pairs have 5+ days together.';
+        empty.textContent = 'No pairs have 3+ days together.';
         container.append(empty);
         return;
     }
@@ -346,6 +346,8 @@ function renderRankings() {
     state.eloSelectedPlayers = state.eloSelectedPlayers.filter(name => available.has(name));
     const chartRows = topChartRows(rows, row => row.score);
     const labels = chartRows.map(row => row.name);
+    const chartWrap = document.querySelector('#elo-chart').parentElement;
+    chartWrap.style.height = `${Math.max(360, chartRows.length * 30)}px`;
     drawChart('elo-chart', 'bar', { labels, datasets: [{ label: 'Elo rating', data: chartRows.map(row => row.score), backgroundColor: chartRows.map(row => state.eloSelectedPlayers.includes(row.name) ? cssColor('--chart-highlight') : cssColor('--chart-primary')), borderRadius: 4 }] }, {
         ...horizontalOptions(),
         onClick: (_event, activeElements, chart) => {
@@ -369,7 +371,7 @@ function renderEloHistory(rows) {
     const datasets = selected.map(player => {
         const byDay = new Map(player.history.map(point => [point.day_id, point.rating]));
         const color = ELO_COLORS[state.data.metadata.players.indexOf(player.name) % ELO_COLORS.length];
-        return { label: player.name, data: dayIds.map(dayId => byDay.get(dayId) ?? null), borderColor: color, backgroundColor: color, tension: 0.22, pointRadius: 2.5, spanGaps: false };
+        return { label: player.name, data: dayIds.map(dayId => byDay.get(dayId) ?? null), borderColor: color, backgroundColor: color, tension: 0.22, pointRadius: 2.5, spanGaps: true };
     });
     drawChart('elo-history-chart', 'line', { labels: orderedPoints.map(point => point.date), datasets }, { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: true, position: 'bottom' } }, scales: { x: { grid: { display: false } }, y: { grid: { color: cssColor('--chart-grid') } } } });
 }
@@ -379,8 +381,8 @@ function renderGameType() {
     const type = state.activeGameType;
     const players = (scoped('game_types', 'game-season').find(item => item.type === type)?.players) || [];
     renderTable('game-table', ['Player', 'Games', 'Overall Record', 'Win %', 'Matchups', 'Matchup Record', 'Matchup %'], players.map(row => [row.name, row.games, row.overall_record, pct(row.win_pct), row.matchups, row.matchup_record, pct(row.matchup_pct)]));
-    const top = topChartRows(players, row => row.matchup_pct, 12);
-    drawChart('game-chart', 'bar', { labels: top.map(row => row.name), datasets: [{ label: `${GAME_NAMES[type] || type || 'Game'} matchup win %`, data: top.map(row => row.matchup_pct === null ? 0 : row.matchup_pct * 100), backgroundColor: cssColor('--chart-highlight'), borderRadius: 4 }] }, { ...horizontalOptions(), scales: { ...horizontalOptions().scales, x: { ...horizontalOptions().scales.x, max: 100, ticks: { callback: value => `${value}%` } } } });
+    const top = topChartRows(players, row => row.win_pct, 12);
+    drawChart('game-chart', 'bar', { labels: top.map(row => row.name), datasets: [{ label: `${GAME_NAMES[type] || type || 'Game'} win %`, data: top.map(row => row.win_pct === null ? 0 : row.win_pct * 100), backgroundColor: cssColor('--chart-highlight'), borderRadius: 4 }] }, { ...horizontalOptions(), scales: { ...horizontalOptions().scales, x: { ...horizontalOptions().scales.x, max: 100, ticks: { callback: value => `${value}%` } } } });
 }
 
 function renderChemistry() {
@@ -422,7 +424,10 @@ function renderAwards() {
     for (const kind of ['mvp', 'clown']) {
         const rows = awards[kind] || [];
         const chartRows = topChartRows(rows, row => row.awards, 10);
-        drawChart(`${kind}-chart`, 'bar', { labels: chartRows.map(row => row.name), datasets: [{ label: 'Awards', data: chartRows.map(row => row.awards), backgroundColor: kind === 'mvp' ? cssColor('--chart-primary') : cssColor('--chart-highlight'), borderRadius: 4 }] }, horizontalOptions());
+        drawChart(`${kind}-chart`, 'bar', { labels: chartRows.map(row => row.name), datasets: [{ label: 'Awards', data: chartRows.map(row => row.awards), backgroundColor: kind === 'mvp' ? cssColor('--chart-primary') : cssColor('--chart-highlight'), borderRadius: 4 }] }, {
+            ...horizontalOptions(),
+            scales: { ...horizontalOptions().scales, x: { ...horizontalOptions().scales.x, ticks: { precision: 0, stepSize: 1 } } },
+        });
         renderTable(`${kind}-table`, ['Player', 'Awards', 'Award %'], rows.map(row => [row.name, row.awards, pct(row.rate)]));
     }
 }

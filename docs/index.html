@@ -39,7 +39,7 @@
             <div class="metric-grid" id="overview-metrics"></div>
             <div class="chart-grid">
                 <article class="panel chart-panel"><div class="panel-heading"><div><h3>Top Elo Ratings</h3></div><button class="text-button" data-go="rankings">Elo Rankings →</button></div><div class="chart-wrap"><canvas id="overview-elo-chart" aria-label="Top player Elo ratings"></canvas></div></article>
-                <article class="panel chart-panel overview-duos"><div class="panel-heading"><div><h3>Best Duos (5+ Days)</h3></div><button class="text-button" data-go="chemistry">Teammates →</button></div><div id="best-duos-list" class="duo-list"></div></article>
+                <article class="panel chart-panel overview-duos"><div class="panel-heading"><div><h3>Best Duos (3+ Days)</h3></div><button class="text-button" data-go="chemistry">Teammates →</button></div><div id="best-duos-list" class="duo-list"></div></article>
             </div>
             <article class="panel recent-panel"><div class="panel-heading"><div><h3>Recent Field Days</h3></div><button class="text-button" data-go="history">Full History →</button></div><div class="table-scroll"><table id="recent-table"></table></div></article>
         </section>
@@ -82,7 +82,7 @@
         <section id="history" class="view">
             <div class="section-heading"><div><h2>Game History</h2></div><div class="filter-pair"><label class="filter-control">Season <select class="season-select" id="history-season"></select></label><label class="filter-control">Player <select id="history-player"><option value="">All Players</option></select></label></div></div>
             <div class="toolbar"><input id="history-search" class="search-input" type="search" placeholder="Search Rosters, Games, or Awards" aria-label="Search game history"></div>
-            <article class="panel table-panel"><div class="table-scroll"><table id="history-table"></table></div><p class="table-footnote">Rows with the same date are separate field-day records</p></article>
+            <article class="panel table-panel"><div class="table-scroll"><table id="history-table"></table></div></article>
         </section>
 
         <section id="awards" class="view">
