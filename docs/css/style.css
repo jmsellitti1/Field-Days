@@ -1,4 +1,4 @@
-/* Dashboard colors use a light, role-based palette. */
+/* Theme tokens follow the role-based light/dark approach used by Primer and Carbon. */
 
 :root{font-family:'DM Sans',sans-serif;color:#1f2825;background:#f4f5f2;font-synthesis:none;text-rendering:optimizeLegibility;--ink:#1f2825;--muted:#77817c;--line:#e2e7e2;--paper:#fff;--green:#245d49;--green-soft:#e8f1eb;--orange:#d56e3d;--shadow:0 12px 34px rgba(32,48,40,.055)}
 *{box-sizing:border-box}
@@ -62,11 +62,11 @@ body{background:var(--page);color:var(--ink)}
 .metric-card{padding:17px 19px}
 .panel{border-color:var(--line)}
 .section-note,.filter-control,.source-status{color:var(--muted)}
-.filter-control select,.search-input,.refresh-button,.choice-btn{border-color:var(--line);background-color:var(--paper);color:var(--ink)}
+.filter-control select,.search-input,.refresh-button,.theme-button,.choice-btn{border-color:var(--line);background-color:var(--paper);color:var(--ink)}
 .filter-control select option{background:var(--paper);color:var(--ink)}
 .filter-control select,.search-input{border-radius:7px}
-.refresh-button{border-radius:7px;color:var(--green);font-size:12px}
-.refresh-button:hover{background:var(--green-soft)}
+.refresh-button,.theme-button{border-radius:7px;color:var(--green);font-size:12px}
+.refresh-button:hover,.theme-button:hover{background:var(--green-soft)}
 .text-button{color:var(--green)}
 .duo-row{background:var(--raised)}
 .duo-rank{background:var(--green-soft);color:var(--green)}
@@ -83,5 +83,43 @@ body{background:var(--page);color:var(--ink)}
 .positive{color:#2c7450!important}
 .negative{color:#ad5435!important}
 .muted{color:#89938d!important}
+.theme-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:8px 11px;font:600 12px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
+.theme-button span:first-child{font-size:15px;line-height:1}
 button,select,input{font-family:inherit}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #7b9fbf;outline-offset:2px}
+
+:root[data-theme="dark"]{
+    color-scheme:dark;
+    --ink:#e5eaf0;
+    --muted:#a3afbd;
+    --line:#34404e;
+    --paper:#1d2530;
+    --page:#131a23;
+    --raised:#242e3b;
+    --green:#9ab4c1;
+    --green-soft:#293846;
+    --orange:#b69b70;
+    --shadow:0 1px 3px rgba(0,0,0,.16);
+    --chart-grid:#34404e;
+    --chart-primary:#88a8ba;
+    --chart-highlight:#b69b70;
+}
+:root[data-theme="dark"] body{background:var(--page);color:var(--ink)}
+:root[data-theme="dark"] .site-header{border-bottom-color:var(--line)}
+:root[data-theme="dark"] .brand-logo{background:#f5f6f3}
+:root[data-theme="dark"] .nav-btn:hover,:root[data-theme="dark"] .duo-row,:root[data-theme="dark"] .table-scroll tbody tr:hover{background:var(--raised)}
+:root[data-theme="dark"] .nav-btn.active{background:#35485d;color:#f3f7fa}
+:root[data-theme="dark"] .refresh-button,:root[data-theme="dark"] .theme-button,:root[data-theme="dark"] .filter-control select,:root[data-theme="dark"] .search-input,:root[data-theme="dark"] .choice-btn{background-color:var(--paper);border-color:var(--line);color:var(--ink)}
+:root[data-theme="dark"] .refresh-button:hover,:root[data-theme="dark"] .theme-button:hover,:root[data-theme="dark"] .choice-btn:hover{background:var(--raised)}
+:root[data-theme="dark"] .text-button,:root[data-theme="dark"] .sort-control:hover,:root[data-theme="dark"] .sort-control[aria-sort="ascending"] .sort-indicator,:root[data-theme="dark"] .sort-control[aria-sort="descending"] .sort-indicator{color:var(--green)}
+:root[data-theme="dark"] .table-scroll th,:root[data-theme="dark"] #player-stats-table th:first-child{background:var(--raised);color:var(--muted)}
+:root[data-theme="dark"] .table-scroll td,:root[data-theme="dark"] .table-scroll td:first-child{color:var(--ink)}
+:root[data-theme="dark"] #player-stats-table td:first-child,:root[data-theme="dark"] #player-stats-table tbody tr:hover td:first-child{background:var(--paper)}
+:root[data-theme="dark"] #player-stats-table tbody tr:hover td:first-child{background:var(--raised)}
+:root[data-theme="dark"] .choice-btn.active{background:var(--green-soft);border-color:#43576a;color:var(--green)}
+:root[data-theme="dark"] .quality-banner{background:#342c1f;border-color:#665335;color:#e8cf9e}
+:root[data-theme="dark"] .positive{color:#8ac49b!important}
+:root[data-theme="dark"] .negative{color:#e19a77!important}
+:root[data-theme="dark"] .muted{color:#929f97!important}
+:root[data-theme="dark"] .filter-control select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23e5eaf0' stroke-width='1.5'/%3E%3C/svg%3E")}
+@media(max-width:560px){.theme-button{width:36px;padding:8px}.theme-button #theme-label{display:none}}
