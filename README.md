@@ -31,6 +31,6 @@ GitHub Pages serves the static app from `docs/`; `docs/data/dashboard.json` is b
 - **Player Stats:** Days, game scores, per-game-type score records, and awards, with season filters.
 - **Game Types:** Player matchup records and aggregate scores by game type.
 - **Elo Rankings:** Opponent-adjusted Elo model, rating history, and performance columns.
+- **Awards:** MVP and Clown of the Match leaderboards.
 - **Teammates:** Shared-day counts and field-day records for player pairs.
 - **Game History:** Searchable, filterable dates, team labels, scores, game results, and awards.
-- **Awards:** MVP and Clown of the Match leaderboards.
