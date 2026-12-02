@@ -57,10 +57,11 @@
             <article class="panel chart-panel elo-explainer">
                 <div class="panel-heading"><div><h3>How Elo Is Calculated</h3></div></div>
                 <ul>
-                    <li>New players start at 1,500 Elo.</li>
-                    <li>Each field day compares team-average ratings; results against expectations update ratings using K=24.</li>
-                    <li>Wins count as 1, losses as 0, and ties as 0.5. Each team's change is divided among its players, and adjusted by the square root of roster size.</li>
-                    <li>Final Elo adds a participation-weighted performance adjustment based on day results, in-game scores versus opponent-based expectations, and MVP/Clown awards.</li>
+                    <li>A team's win probability is 1 / (1 + 10^((average opponent Elo − average team Elo) / 400)); a 1,200 Elo team has about a 76% win probability against a 1,000 Elo team.</li>
+                    <li>Next, the Elo change is calculated based on the difference between the actual and expected outcomes. (100*(1-0.76) / √4)</li>
+                    <li>Example: with volatility K=100 and a win, the 1,200 Elo team gains about 24 Elo. That team change is divided by the square root of the roster size, so each player gains 12 Elo and the opposing players lose 12 Elo.</li>
+                    <li>If the 1000 Elo team wins, the change per player would be 38 Elo.</li>
+                    <li>MVP/Clown awards affect Elo (positvely or negatively)by the following amount: (1/days played * 100 * 3)</li>
                     <li>The participation weight reaches full strength after 10 field days.</li>
                 </ul>
             </article>

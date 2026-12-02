@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from itertools import combinations
 
 
-DEFAULT_K = 24
+DEFAULT_K = 100
 INITIAL_ELO = 1500
 
 
@@ -249,7 +249,7 @@ def elo_rankings(days: list[dict], *, k_factor: int = DEFAULT_K) -> list[dict]:
             stat = player_stats[name]
             average_opponent = sum(opponents[name]) / len(opponents[name]) if opponents[name] else INITIAL_ELO
             history_rating = _elo_performance_rating(ratings[name], stat, average_opponent)
-            history[name].append({"day": day_number, "day_id": day["id"], "date": day["date"], "rating": round(history_rating, 1)})
+            history[name].append({"day": day_number, "day_id": day["id"], "date": day["date"], "rating": round(history_rating)})
 
     rows = []
     for name, stat in player_stats.items():
@@ -263,7 +263,7 @@ def elo_rankings(days: list[dict], *, k_factor: int = DEFAULT_K) -> list[dict]:
         rating = _elo_performance_rating(ratings[name], stat, average_opponent)
         rows.append({
             "name": name,
-            "score": round(rating, 1),
+            "score": round(rating),
             "rating": round(rating),
             "average_opponent_rating": round(average_opponent),
             "day_record": _record(stat["day_wins"], stat["day_losses"]),
