@@ -222,7 +222,7 @@ function awardsOverviewCard(mvp, clown) {
     return card;
 }
 
-function pairGameWinPct(pair, season) {
+function pairGameStats(pair, season) {
     let wins = 0;
     let losses = 0;
     const days = season === 'all'
@@ -246,7 +246,10 @@ function pairGameWinPct(pair, season) {
         }
     }
     const total = wins + losses;
-    return total ? wins / total : null;
+    return {
+        games_record: `${wins}-${losses}`,
+        games_pct: total ? wins / total : null,
+    };
 }
 
 function renderBestDuos(season) {
@@ -256,12 +259,12 @@ function renderBestDuos(season) {
         .filter(pair => pair.days_together >= 5)
         .map(pair => ({
             ...pair,
-            game_pct: pairGameWinPct(pair, season),
+            ...pairGameStats(pair, season),
         }))
-        .filter(pair => pair.game_pct !== null)
+        .filter(pair => pair.games_pct !== null)
         .sort((left, right) =>
-            ((right.win_pct || 0) + (right.game_pct || 0)) -
-            ((left.win_pct || 0) + (left.game_pct || 0)) ||
+            ((right.win_pct || 0) + (right.games_pct || 0)) -
+            ((left.win_pct || 0) + (left.games_pct || 0)) ||
             (right.days_together - left.days_together) ||
             `${left.player1} ${left.player2}`.localeCompare(`${right.player1} ${right.player2}`)
         )
@@ -285,7 +288,7 @@ function renderBestDuos(season) {
         nameText.textContent = `${pair.player1} & ${pair.player2}`;
         const percentages = document.createElement('span');
         percentages.className = 'duo-percentages';
-        percentages.textContent = `${pair.days_together} Days · Day ${(pair.win_pct * 100).toFixed(1)}% · Game ${(pair.game_pct * 100).toFixed(1)}%`;
+        percentages.textContent = `${pair.days_together} Days · Day ${(pair.win_pct * 100).toFixed(1)}% · Game ${(pair.games_pct * 100).toFixed(1)}%`;
         names.append(nameText, percentages);
         row.append(rank, names);
         container.append(row);
@@ -383,8 +386,11 @@ function renderGameType() {
 function renderChemistry() {
     const min = Number(document.getElementById('chemistry-min').value || 1);
     const query = document.getElementById('chemistry-search').value.trim().toLowerCase();
-    const rows = scoped('chemistry', 'chemistry-season').filter(row => row.days_together >= min && (!query || row.player1.toLowerCase().includes(query) || row.player2.toLowerCase().includes(query)));
-    renderTable('chemistry-table', ['Player 1', 'Player 2', 'Days together', 'Pair record', 'Pair win %', 'Share of P1 days', 'Share of P2 days'], rows.map(row => [row.player1, row.player2, row.days_together, row.record, pct(row.win_pct), pct(row.share_player1_days), pct(row.share_player2_days)]));
+    const season = scopeFor('chemistry-season');
+    const rows = scoped('chemistry', 'chemistry-season')
+        .filter(row => row.days_together >= min && (!query || row.player1.toLowerCase().includes(query) || row.player2.toLowerCase().includes(query)))
+        .map(row => ({ ...row, ...pairGameStats(row, season) }));
+    renderTable('chemistry-table', ['Player 1', 'Player 2', 'Days', 'Days Record', 'Days Win %', 'Games Record', 'Games Win %', 'Share of P1 Days', 'Share of P2 Days'], rows.map(row => [row.player1, row.player2, row.days_together, row.record, pct(row.win_pct), row.games_record, pct(row.games_pct), pct(row.share_player1_days), pct(row.share_player2_days)]));
 }
 
 function renderHistoryTable(tableId = 'history-table', days = null) {
