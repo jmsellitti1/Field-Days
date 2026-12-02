@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f4f5f2">
+    <meta name="theme-color" content="#f3f4f1">
     <title>Field Days | Stats</title>
     <link rel="icon" href="favicon.ico">
     <link rel="stylesheet" href="css/style.css">
@@ -16,7 +16,7 @@
         <div class="brand-copy">
             <h1>Field Days</h1>
         </div>
-        <div class="header-actions"><div class="source-status" id="source-status">Loading Data…</div><button class="refresh-button" id="refresh-button" type="button">Refresh Data</button><button class="theme-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">Dark</span></button></div>
+        <div class="header-actions"><div class="source-status" id="source-status">Loading Data…</div><button class="refresh-button" id="refresh-button" type="button">Refresh Data</button></div>
     </header>
 
     <main class="page-shell">
@@ -54,6 +54,16 @@
             <article class="panel chart-panel"><div class="panel-heading"><div><h3>Click bars to compare rating history</h3></div></div><div class="chart-wrap chart-wrap-tall"><canvas id="elo-chart" aria-label="Click players to add or remove their Elo history below"></canvas></div></article>
             <article class="panel chart-panel"><div class="panel-heading"><div><h3 id="elo-history-title">Select players from the chart above</h3></div><div class="history-actions"><button class="text-button" id="elo-select-all" type="button">Select all</button><button class="text-button" id="elo-deselect-all" type="button">Deselect all</button></div></div><div class="chart-wrap"><canvas id="elo-history-chart" aria-label="Elo rating history for selected players"></canvas></div></article>
             <article class="panel table-panel"><div class="table-scroll"><table id="rankings-table"></table></div></article>
+            <article class="panel chart-panel elo-explainer">
+                <div class="panel-heading"><div><h3>How Elo Is Calculated</h3></div></div>
+                <ul>
+                    <li>New players start at 1,500 Elo.</li>
+                    <li>Each field day compares team-average ratings; results against expectations update ratings using K=24.</li>
+                    <li>Wins count as 1, losses as 0, and ties as 0.5. Each team's change is divided among its players, and adjusted by the square root of roster size.</li>
+                    <li>Final Elo adds a participation-weighted performance adjustment based on day results, in-game scores versus opponent-based expectations, and MVP/Clown awards.</li>
+                    <li>The participation weight reaches full strength after 10 field days.</li>
+                </ul>
+            </article>
         </section>
 
         <section id="game-types" class="view">

@@ -78,22 +78,6 @@ function statPct(wins, losses, ties = 0) {
 function pct(value) { return value === null || value === undefined ? '—' : `${(value * 100).toFixed(1)}%`; }
 function asCell(text, className = '') { return { text: text === null || text === undefined ? '—' : String(text), className }; }
 
-function applyTheme(theme, persist = true) {
-    document.documentElement.dataset.theme = theme;
-    if (persist) localStorage.setItem('field-days-theme', theme);
-    const dark = theme === 'dark';
-    const toggle = document.getElementById('theme-toggle');
-    if (toggle) {
-        const action = `Switch to ${dark ? 'light' : 'dark'} mode`;
-        toggle.setAttribute('aria-label', action);
-        toggle.title = action;
-        document.getElementById('theme-icon').textContent = dark ? '☀' : '☾';
-        document.getElementById('theme-label').textContent = dark ? 'Light' : 'Dark';
-    }
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#131a23' : '#f3f4f1');
-    if (state.data) renderAll();
-}
-
 function cssColor(name) {
     return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 }
@@ -454,12 +438,6 @@ function drawChart(canvasId, type, data, options = {}) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    const savedTheme = localStorage.getItem('field-days-theme');
-    const initialTheme = savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    applyTheme(initialTheme, false);
-    document.getElementById('theme-toggle').addEventListener('click', () => {
-        applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
-    });
     document.querySelectorAll('.nav-btn').forEach(button => button.addEventListener('click', () => {
         document.querySelectorAll('.nav-btn').forEach(item => item.classList.toggle('active', item === button));
         document.querySelectorAll('.view').forEach(view => view.classList.toggle('active', view.id === button.dataset.view));
