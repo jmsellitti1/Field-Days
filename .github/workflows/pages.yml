@@ -2,7 +2,7 @@ name: Build and deploy Field Days
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   workflow_dispatch:
 
 permissions:
