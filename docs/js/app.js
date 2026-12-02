@@ -379,9 +379,15 @@ function renderEloHistory(rows) {
 function typeKey(type) { return type.toLowerCase().replace(/[^a-z0-9]/g, ''); }
 function renderGameType() {
     const type = state.activeGameType;
-    const players = (scoped('game_types', 'game-season').find(item => item.type === type)?.players) || [];
+    const threshold = type === "PK's" || type === 'Cross' ? 10 : 5;
+    document.getElementById('qualified-only-label').textContent = `${threshold}+ Games Only`;
+    const allPlayers = (scoped('game_types', 'game-season').find(item => item.type === type)?.players) || [];
+    const players = document.getElementById('qualified-only').checked
+        ? allPlayers.filter(row => row.games >= threshold)
+        : allPlayers;
     renderTable('game-table', ['Player', 'Games', 'Overall Record', 'Win %', 'Matchups', 'Matchup Record', 'Matchup %'], players.map(row => [row.name, row.games, row.overall_record, pct(row.win_pct), row.matchups, row.matchup_record, pct(row.matchup_pct)]));
-    const top = topChartRows(players, row => row.win_pct, 12);
+    const top = topChartRows(players, row => row.win_pct);
+    document.querySelector('#game-chart').parentElement.style.height = `${Math.max(260, top.length * 30)}px`;
     drawChart('game-chart', 'bar', { labels: top.map(row => row.name), datasets: [{ label: `${GAME_NAMES[type] || type || 'Game'} win %`, data: top.map(row => row.win_pct === null ? 0 : row.win_pct * 100), backgroundColor: cssColor('--chart-highlight'), borderRadius: 4 }] }, { ...horizontalOptions(), scales: { ...horizontalOptions().scales, x: { ...horizontalOptions().scales.x, max: 100, ticks: { callback: value => `${value}%` } } } });
 }
 
@@ -492,6 +498,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     document.getElementById('chemistry-min').addEventListener('change', renderChemistry);
     document.getElementById('chemistry-search').addEventListener('input', renderChemistry);
+    document.getElementById('qualified-only').addEventListener('change', renderGameType);
     for (const id of ['history-player', 'history-search']) document.getElementById(id).addEventListener(id.endsWith('search') ? 'input' : 'change', () => renderHistoryTable());
     document.getElementById('refresh-button').addEventListener('click', loadDashboard);
     loadDashboard();

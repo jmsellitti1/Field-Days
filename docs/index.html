@@ -69,7 +69,10 @@
 
         <section id="game-types" class="view">
             <div class="section-heading"><div><h2>Game-Type Stats</h2><p class="section-note">Overall records total wins and losses from each minigame's score; matchup records count each entry once.</p></div><label class="filter-control">Season <select class="season-select" id="game-season"></select></label></div>
-            <div id="game-type-buttons" class="choice-row"></div>
+            <div class="game-type-toolbar">
+                <div id="game-type-buttons" class="choice-row"></div>
+                <label class="qualified-toggle"><input id="qualified-only" type="checkbox"><span id="qualified-only-label"></span></label>
+            </div>
             <article class="panel chart-panel"><div class="chart-wrap"><canvas id="game-chart" aria-label="Game type player win percentages"></canvas></div></article>
             <article class="panel table-panel"><div class="table-scroll"><table id="game-table"></table></div></article>
         </section>
