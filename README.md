@@ -1,12 +1,20 @@
 # Field Days
 
-Because my friends and I are too competitive
+Because my friends and I are too competitive. Hosted at: https://jmsellitti1.github.io/Field-Days/
 
-Flask dashboard and static GitHub Pages site for soccer statistics. The `Field_Days.xlsx` file is the input and source of truth; the dashboard recreates the app's dynamic statistics and history views.
+## Sections
+
+- **Overview:** Field-day counts, players, game entries, awards, yearly trends, Elo chart, and recent history.
+- **Player Stats:** Days, game scores, per-game-type score records, and awards, with season filters.
+- **Game Types:** Player matchup records and aggregate scores by game type.
+- **Elo Rankings:** Opponent-adjusted Elo model, rating history, and performance columns.
+- **Awards:** MVP and Clown of the Match leaderboards.
+- **Teammates:** Shared-day counts and field-day records for player pairs.
+- **Game History:** Searchable, filterable dates, team labels, scores, game results, and awards.
 
 ## Data
 
-Each `Game N` entry is a game type followed by the score recorded in parentheses. For example, `PK's (3-2)` means the first listed team won the penalty kicks' best of 5 by score of 3-2. A matchup winner contributes one point to the field-day score.
+The `Field_Days.xlsx` file is the input and source of truth, with a historical list of teams, game results, and day awards. Each `Game N` entry is a game type followed by the score recorded in parentheses. For example, `PK's (3-2)` means the first listed team won the penalty kicks' best of 5 by score of 3-2. A matchup winner contributes one point to the field-day score.
 
 The loader flags tied field-day scores, tied matchup scores, missing game results, mismatches between the `Score` column and recorded game results, and award recipients outside the listed rosters.
 
@@ -24,13 +32,3 @@ Open `http://127.0.0.1:5000`. The local Flask app reads the workbook when servin
 ## GitHub Pages
 
 GitHub Pages serves the static app from `docs/`; `docs/data/dashboard.json` is built from the `Days` worksheet. When the Flask app refresh detects workbook changes, it also updates this JSON file. The GitHub Actions workflow rebuilds the file before deploying `docs/` on pushes to `main`.
-
-## Dashboard sections
-
-- **Overview:** Field-day counts, players, game entries, awards, yearly trends, Elo chart, and recent history.
-- **Player Stats:** Days, game scores, per-game-type score records, and awards, with season filters.
-- **Game Types:** Player matchup records and aggregate scores by game type.
-- **Elo Rankings:** Opponent-adjusted Elo model, rating history, and performance columns.
-- **Awards:** MVP and Clown of the Match leaderboards.
-- **Teammates:** Shared-day counts and field-day records for player pairs.
-- **Game History:** Searchable, filterable dates, team labels, scores, game results, and awards.
