@@ -341,14 +341,14 @@ function renderPlayerStats() {
 
 function renderRankings() {
     const rows = scoped('rankings', 'rankings-season');
-    renderTable('rankings-table', ['Rank', 'Player', 'Elo rating', 'Average opponent Elo', 'Days record', 'Day %', 'Game %', 'MVP', 'Clown', 'Field days'], rows.map(row => [row.rank, row.name, Math.round(row.score), row.average_opponent_rating, row.day_record, `${row.day_pct.toFixed(1)}%`, `${row.game_pct.toFixed(1)}%`, row.mvp, row.clown, row.days_played]));
+    renderTable('rankings-table', ['Rank', 'Player', 'Elo rating', 'Average Opponent Elo', 'Field Days', 'Record', 'Day %', 'Game %', 'MVP', 'Clown'], rows.map(row => [row.rank, row.name, Math.round(row.score), row.average_opponent_rating, row.days_played, row.day_record, `${row.day_pct.toFixed(1)}%`, `${row.game_pct.toFixed(1)}%`, row.mvp, row.clown]));
     const available = new Set(rows.map(row => row.name));
     state.eloSelectedPlayers = state.eloSelectedPlayers.filter(name => available.has(name));
     const chartRows = topChartRows(rows, row => row.score);
     const labels = chartRows.map(row => row.name);
     const chartWrap = document.querySelector('#elo-chart').parentElement;
     chartWrap.style.height = `${Math.max(360, chartRows.length * 30)}px`;
-    drawChart('elo-chart', 'bar', { labels, datasets: [{ label: 'Elo rating', data: chartRows.map(row => row.score), backgroundColor: chartRows.map(row => state.eloSelectedPlayers.includes(row.name) ? cssColor('--chart-highlight') : cssColor('--chart-primary')), borderRadius: 4 }] }, {
+    drawChart('elo-chart', 'bar', { labels, datasets: [{ label: 'Elo rating', data: chartRows.map(row => row.score), backgroundColor: chartRows.map(row => state.eloSelectedPlayers.includes(row.name) ? cssColor('--chart-selected') : cssColor('--chart-primary')), borderRadius: 4 }] }, {
         ...horizontalOptions(),
         onClick: (_event, activeElements, chart) => {
             if (!activeElements.length) return;
