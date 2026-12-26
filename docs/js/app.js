@@ -211,11 +211,11 @@ function awardsOverviewCard(mvp, clown) {
     lines.className = 'award-lines';
     const mvpLine = document.createElement('div');
     mvpLine.textContent = mvp
-        ? `MVP: ${mvp.name} (${mvp.awards}, ${(mvp.rate * 100).toFixed(1)}%)`
+        ? `MVP: ${mvp.name} (${mvp.awards}, ${(mvp.rate * 100).toFixed(1)}% of all days)`
         : 'MVP: —';
     const clownLine = document.createElement('div');
     clownLine.textContent = clown
-        ? `Clown: ${clown.name} (${clown.awards}, ${(clown.rate * 100).toFixed(1)}%)`
+        ? `Clown: ${clown.name} (${clown.awards}, ${(clown.rate * 100).toFixed(1)}% of all days)`
         : 'Clown: —';
     lines.append(mvpLine, clownLine);
     card.append(header, lines);
