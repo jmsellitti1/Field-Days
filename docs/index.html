@@ -51,6 +51,7 @@
 
         <section id="rankings" class="view">
             <div class="section-heading"><div><h2>Elo Rankings</h2><p class="section-note">Combines opponent-adjusted Elo with field-day results, in-game scores, awards, and participation.</p></div><label class="filter-control">Season <select class="season-select" id="rankings-season"></select></label></div>
+            <div class="elo-toolbar"><label class="qualified-toggle"><input id="elo-qualified-only" type="checkbox"><span>5+ Days Only</span></label></div>
             <article class="panel chart-panel"><div class="panel-heading"><div><h3>Click bars to compare rating history</h3></div></div><div class="chart-wrap chart-wrap-tall"><canvas id="elo-chart" aria-label="Click players to add or remove their Elo history below"></canvas></div></article>
             <article class="panel chart-panel"><div class="panel-heading"><div><h3 id="elo-history-title">Select players from the chart above</h3></div><div class="history-actions"><button class="text-button" id="elo-select-all" type="button">Select all</button><button class="text-button" id="elo-deselect-all" type="button">Deselect all</button></div></div><div class="chart-wrap"><canvas id="elo-history-chart" aria-label="Elo rating history for selected players"></canvas></div></article>
             <article class="panel table-panel"><div class="table-scroll"><table id="rankings-table"></table></div></article>

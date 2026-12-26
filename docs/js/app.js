@@ -340,7 +340,10 @@ function renderPlayerStats() {
 }
 
 function renderRankings() {
-    const rows = scoped('rankings', 'rankings-season');
+    const allRows = scoped('rankings', 'rankings-season');
+    const rows = document.getElementById('elo-qualified-only').checked
+        ? allRows.filter(row => row.days_played >= 5)
+        : allRows;
     renderTable('rankings-table', ['Rank', 'Player', 'Elo rating', 'Average Opponent Elo', 'Field Days', 'Record', 'Day %', 'Game %', 'MVP', 'Clown'], rows.map(row => [row.rank, row.name, Math.round(row.score), row.average_opponent_rating, row.days_played, row.day_record, `${row.day_pct.toFixed(1)}%`, `${row.game_pct.toFixed(1)}%`, row.mvp, row.clown]));
     const available = new Set(rows.map(row => row.name));
     state.eloSelectedPlayers = state.eloSelectedPlayers.filter(name => available.has(name));
@@ -489,7 +492,10 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById(id).addEventListener('change', renderAll);
     }
     document.getElementById('elo-select-all').addEventListener('click', () => {
-        state.eloSelectedPlayers = scoped('rankings', 'rankings-season').map(row => row.name);
+        const rows = scoped('rankings', 'rankings-season');
+        state.eloSelectedPlayers = (document.getElementById('elo-qualified-only').checked
+            ? rows.filter(row => row.days_played >= 5)
+            : rows).map(row => row.name);
         renderRankings();
     });
     document.getElementById('elo-deselect-all').addEventListener('click', () => {
@@ -499,6 +505,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('chemistry-min').addEventListener('change', renderChemistry);
     document.getElementById('chemistry-search').addEventListener('input', renderChemistry);
     document.getElementById('qualified-only').addEventListener('change', renderGameType);
+    document.getElementById('elo-qualified-only').addEventListener('change', renderRankings);
     for (const id of ['history-player', 'history-search']) document.getElementById(id).addEventListener(id.endsWith('search') ? 'input' : 'change', () => renderHistoryTable());
     document.getElementById('refresh-button').addEventListener('click', loadDashboard);
     loadDashboard();
