@@ -1,0 +1,184 @@
+{
+  "threshold_appearances": 10,
+  "minimum_group_size": 3,
+  "groups": {
+    "developing": {
+      "player_count": 7,
+      "mean_elo": 1499.0,
+      "median_elo": 1523,
+      "mean_day_win_pct": 0.7063492063492064,
+      "mean_individual_game_win_pct": 0.5508302740825537,
+      "mean_mvp_per_appearance": 0.0,
+      "mean_clown_per_appearance": 0.023809523809523808
+    },
+    "established": {
+      "player_count": 8,
+      "mean_elo": 1489.625,
+      "median_elo": 1460.5,
+      "mean_day_win_pct": 0.4827272019919079,
+      "mean_individual_game_win_pct": 0.4938807811905194,
+      "mean_mvp_per_appearance": 0.14049783549783548,
+      "mean_clown_per_appearance": 0.13504944402003224
+    }
+  },
+  "elo_correlations": {
+    "appearances": 0.0206,
+    "day_win_pct": 0.4665,
+    "individual_game_win_pct": 0.4675,
+    "mvp_per_appearance": 0.576,
+    "clown_per_appearance": -0.4861
+  },
+  "insufficient_sample_flags": [],
+  "players": [
+    {
+      "name": "Aaron",
+      "group": "established",
+      "appearances": 17,
+      "elo": 1331,
+      "day_win_pct": 0.4117647058823529,
+      "individual_game_win_pct": 0.4567901234567901,
+      "mvp_per_appearance": 0.0,
+      "clown_per_appearance": 0.17647058823529413
+    },
+    {
+      "name": "AB",
+      "group": "established",
+      "appearances": 25,
+      "elo": 1442,
+      "day_win_pct": 0.52,
+      "individual_game_win_pct": 0.504424778761062,
+      "mvp_per_appearance": 0.04,
+      "clown_per_appearance": 0.32
+    },
+    {
+      "name": "Adam",
+      "group": "developing",
+      "appearances": 1,
+      "elo": 1533,
+      "day_win_pct": 1.0,
+      "individual_game_win_pct": 0.6,
+      "mvp_per_appearance": 0.0,
+      "clown_per_appearance": 0.0
+    },
+    {
+      "name": "Anthony",
+      "group": "developing",
+      "appearances": 6,
+      "elo": 1383,
+      "day_win_pct": 0.3333333333333333,
+      "individual_game_win_pct": 0.42857142857142855,
+      "mvp_per_appearance": 0.0,
+      "clown_per_appearance": 0.16666666666666666
+    },
+    {
+      "name": "Brandon",
+      "group": "established",
+      "appearances": 25,
+      "elo": 1629,
+      "day_win_pct": 0.52,
+      "individual_game_win_pct": 0.5086206896551724,
+      "mvp_per_appearance": 0.4,
+      "clown_per_appearance": 0.12
+    },
+    {
+      "name": "Charlie",
+      "group": "developing",
+      "appearances": 1,
+      "elo": 1537,
+      "day_win_pct": 1.0,
+      "individual_game_win_pct": 0.75,
+      "mvp_per_appearance": 0.0,
+      "clown_per_appearance": 0.0
+    },
+    {
+      "name": "Chris",
+      "group": "developing",
+      "appearances": 3,
+      "elo": 1523,
+      "day_win_pct": 0.6666666666666666,
+      "individual_game_win_pct": 0.5333333333333333,
+      "mvp_per_appearance": 0.0,
+      "clown_per_appearance": 0.0
+    },
+    {
+      "name": "Eric",
+      "group": "established",
+      "appearances": 22,
+      "elo": 1536,
+      "day_win_pct": 0.5,
+      "individual_game_win_pct": 0.504950495049505,
+      "mvp_per_appearance": 0.13636363636363635,
+      "clown_per_appearance": 0.09090909090909091
+    },
+    {
+      "name": "Jacob",
+      "group": "established",
+      "appearances": 27,
+      "elo": 1445,
+      "day_win_pct": 0.4444444444444444,
+      "individual_game_win_pct": 0.5040650406504065,
+      "mvp_per_appearance": 0.1111111111111111,
+      "clown_per_appearance": 0.07407407407407407
+    },
+    {
+      "name": "Joe",
+      "group": "developing",
+      "appearances": 1,
+      "elo": 1530,
+      "day_win_pct": 1.0,
+      "individual_game_win_pct": 0.6,
+      "mvp_per_appearance": 0.0,
+      "clown_per_appearance": 0.0
+    },
+    {
+      "name": "Kiernan",
+      "group": "established",
+      "appearances": 21,
+      "elo": 1437,
+      "day_win_pct": 0.42857142857142855,
+      "individual_game_win_pct": 0.46,
+      "mvp_per_appearance": 0.047619047619047616,
+      "clown_per_appearance": 0.09523809523809523
+    },
+    {
+      "name": "Quinn",
+      "group": "developing",
+      "appearances": 9,
+      "elo": 1479,
+      "day_win_pct": 0.4444444444444444,
+      "individual_game_win_pct": 0.48936170212765956,
+      "mvp_per_appearance": 0.0,
+      "clown_per_appearance": 0.0
+    },
+    {
+      "name": "Sam G",
+      "group": "established",
+      "appearances": 27,
+      "elo": 1621,
+      "day_win_pct": 0.5925925925925926,
+      "individual_game_win_pct": 0.5365853658536586,
+      "mvp_per_appearance": 0.2222222222222222,
+      "clown_per_appearance": 0.037037037037037035
+    },
+    {
+      "name": "Sam S",
+      "group": "established",
+      "appearances": 18,
+      "elo": 1476,
+      "day_win_pct": 0.4444444444444444,
+      "individual_game_win_pct": 0.47560975609756095,
+      "mvp_per_appearance": 0.16666666666666666,
+      "clown_per_appearance": 0.16666666666666666
+    },
+    {
+      "name": "Tighe",
+      "group": "developing",
+      "appearances": 2,
+      "elo": 1508,
+      "day_win_pct": 0.5,
+      "individual_game_win_pct": 0.45454545454545453,
+      "mvp_per_appearance": 0.0,
+      "clown_per_appearance": 0.0
+    }
+  ]
+}

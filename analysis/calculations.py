@@ -197,22 +197,46 @@ def chemistry_stats(days: list[dict]) -> list[dict]:
 
 def elo_rankings(days: list[dict], *, k_factor: int = DEFAULT_K) -> list[dict]:
     """Restore the existing Field Days opponent-adjusted Elo and performance blend."""
+    rows, _ = _elo_calculations(days, k_factor=k_factor)
+    return rows
+
+
+def _elo_calculations(days: list[dict], *, k_factor: int = DEFAULT_K) -> tuple[list[dict], dict]:
+    """Return production rankings and complete chronological rating snapshots."""
     ratings: dict[str, float] = {}
     player_stats: dict[str, dict] = {}
     opponents: dict[str, list[float]] = defaultdict(list)
     history: dict[str, list[dict]] = defaultdict(list)
     chronological = sorted(days, key=lambda day: (day["date"], day["excel_row"]))
+    all_players = _players_in(days)
+    for name in all_players:
+        ratings[name] = float(INITIAL_ELO)
+        player_stats[name] = {
+            "days_played": 0, "day_wins": 0, "day_losses": 0,
+            "game_wins": 0, "game_losses": 0, "mvp": 0, "clown": 0,
+        }
+
+    daily_snapshots = []
+    player_histories: dict[str, list[dict]] = {name: [] for name in all_players}
     for day_number, day in enumerate(chronological, 1):
         team1, team2 = day["teams"]["team1"], day["teams"]["team2"]
+        # This must be captured before applying any result, award, or statistic from today.
+        pre_ratings = ratings.copy()
+        pre_appearances = {name: player_stats[name]["days_played"] for name in all_players}
+        pre_adjusted = {}
+        for name in all_players:
+            stat = player_stats[name]
+            average_opponent = (
+                sum(opponents[name]) / len(opponents[name]) if opponents[name] else INITIAL_ELO
+            )
+            pre_adjusted[name] = (
+                _elo_performance_rating(pre_ratings[name], stat, average_opponent)
+                if stat["days_played"] else pre_ratings[name]
+            )
+        rating1 = sum(pre_ratings[name] for name in team1) / len(team1)
+        rating2 = sum(pre_ratings[name] for name in team2) / len(team2)
         for name in team1 + team2:
-            ratings.setdefault(name, float(INITIAL_ELO))
-            player_stats.setdefault(name, {
-                "days_played": 0, "day_wins": 0, "day_losses": 0,
-                "game_wins": 0, "game_losses": 0, "mvp": 0, "clown": 0,
-            })
             player_stats[name]["days_played"] += 1
-        rating1 = sum(ratings[name] for name in team1) / len(team1)
-        rating2 = sum(ratings[name] for name in team2) / len(team2)
         for name in team1:
             opponents[name].append(rating2)
         for name in team2:
@@ -251,6 +275,49 @@ def elo_rankings(days: list[dict], *, k_factor: int = DEFAULT_K) -> list[dict]:
             history_rating = _elo_performance_rating(ratings[name], stat, average_opponent)
             history[name].append({"day": day_number, "day_id": day["id"], "date": day["date"], "rating": round(history_rating)})
 
+        score1, score2 = day["score"]["team1"], day["score"]["team2"]
+        actual_outcome = 1 if score1 > score2 else 0 if score1 < score2 else 0.5
+        day_players = []
+        for name in all_players:
+            stat = player_stats[name]
+            average_opponent = sum(opponents[name]) / len(opponents[name]) if opponents[name] else INITIAL_ELO
+            post_adjusted = (
+                _elo_performance_rating(ratings[name], stat, average_opponent)
+                if stat["days_played"] else ratings[name]
+            )
+            player_snapshot = {
+                "name": name,
+                "participated": name in team1 or name in team2,
+                "pre_rating": pre_ratings[name],
+                "post_rating": ratings[name],
+                "pre_performance_adjusted_rating": pre_adjusted[name],
+                "post_performance_adjusted_rating": post_adjusted,
+                "appearances_before": pre_appearances[name],
+                "appearances_after": stat["days_played"],
+            }
+            day_players.append(player_snapshot)
+            player_histories[name].append({
+                "day_id": day["id"],
+                "date": day["date"],
+                **{key: value for key, value in player_snapshot.items() if key != "name"},
+            })
+
+        daily_snapshots.append({
+            "day_number": day_number,
+            "day_id": day["id"],
+            "date": day["date"],
+            "team1_average_pre_rating": rating1,
+            "team2_average_pre_rating": rating2,
+            "rating_difference": rating1 - rating2,
+            "predicted_team1_win_probability": expected1,
+            "actual_outcome": "team1" if actual_outcome == 1 else "team2" if actual_outcome == 0 else "tie",
+            "actual_team1_score": score1,
+            "actual_team2_score": score2,
+            "actual_team1_outcome_value": actual_outcome,
+            "teams": {"team1": team1, "team2": team2},
+            "players": day_players,
+        })
+
     rows = []
     for name, stat in player_stats.items():
         days_played = stat["days_played"]
@@ -280,7 +347,20 @@ def elo_rankings(days: list[dict], *, k_factor: int = DEFAULT_K) -> list[dict]:
     rows.sort(key=lambda row: (-row["score"], row["name"].lower()))
     for rank, row in enumerate(rows, 1):
         row["rank"] = rank
-    return rows
+    elo_history = {
+        "formula": {
+            "prediction": "1 / (1 + 10 ** ((team2_average_pre_rating - team1_average_pre_rating) / scale))",
+            "rating_update": "K * (actual_team1_outcome - predicted_team1_win_probability), divided by sqrt(roster size)",
+            "performance_adjustment": "_elo_performance_rating(raw_rating, cumulative_statistics, average_opponent_rating)",
+            "initial_rating": INITIAL_ELO,
+            "k_factor": k_factor,
+            "probability_scale": 400,
+            "prediction_rating_basis": "raw_elo",
+        },
+        "days": daily_snapshots,
+        "players": player_histories,
+    }
+    return rows, elo_history
 
 
 def awards_stats(days: list[dict]) -> dict:
@@ -305,6 +385,7 @@ def dashboard_data(days: list[dict], warnings: list[dict], *, source_name: str =
     scopes.update({str(year): [day for day in days if day["year"] == year] for year in years})
     stats_by_scope = {scope: player_stats(rows) for scope, rows in scopes.items()}
     elo_by_scope = {scope: elo_rankings(rows) for scope, rows in scopes.items()}
+    _, elo_history = _elo_calculations(days)
     game_stats_by_scope = {scope: game_type_stats(rows) for scope, rows in scopes.items()}
     chemistry_by_scope = {scope: chemistry_stats(rows) for scope, rows in scopes.items()}
     awards_by_scope = {scope: awards_stats(rows) for scope, rows in scopes.items()}
@@ -330,6 +411,7 @@ def dashboard_data(days: list[dict], warnings: list[dict], *, source_name: str =
         "warnings": warnings,
         "stats": stats_by_scope,
         "rankings": elo_by_scope,
+        "elo_history": elo_history,
         "game_types": game_stats_by_scope,
         "chemistry": chemistry_by_scope,
         "awards": awards_by_scope,

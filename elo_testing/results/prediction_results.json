@@ -1,0 +1,896 @@
+{
+  "holdout_start_day_number": 18,
+  "holdout_day_count": 10,
+  "tuned_regularization": {
+    "composition_adjusted": 1.0,
+    "pre_day_logistic": 10.0
+  },
+  "metrics": [
+    {
+      "model": "coin_flip_baseline",
+      "n": 10,
+      "resolved_n": 10,
+      "accuracy": 0.4,
+      "brier_score": 0.25,
+      "log_loss": 0.6931471805599453,
+      "roc_auc": 0.5
+    },
+    {
+      "model": "appearance_shrunk_elo",
+      "n": 10,
+      "resolved_n": 10,
+      "accuracy": 0.4,
+      "brier_score": 0.27683659565863983,
+      "log_loss": 0.7471822817840386,
+      "roc_auc": 0.16666666666666669
+    },
+    {
+      "model": "elo_scale_500",
+      "n": 10,
+      "resolved_n": 10,
+      "accuracy": 0.3,
+      "brier_score": 0.27818392481437615,
+      "log_loss": 0.7498781515213839,
+      "roc_auc": 0.16666666666666669
+    },
+    {
+      "model": "elo_400",
+      "n": 10,
+      "resolved_n": 10,
+      "accuracy": 0.3,
+      "brier_score": 0.2856811656113516,
+      "log_loss": 0.7652324476489414,
+      "roc_auc": 0.16666666666666669
+    },
+    {
+      "model": "elo_scale_300",
+      "n": 10,
+      "resolved_n": 10,
+      "accuracy": 0.3,
+      "brier_score": 0.29846708896673396,
+      "log_loss": 0.7918427002583825,
+      "roc_auc": 0.16666666666666669
+    },
+    {
+      "model": "elo_scale_200",
+      "n": 10,
+      "resolved_n": 10,
+      "accuracy": 0.3,
+      "brier_score": 0.3247237150213641,
+      "log_loss": 0.8487738254249979,
+      "roc_auc": 0.16666666666666669
+    },
+    {
+      "model": "pre_day_logistic",
+      "n": 10,
+      "resolved_n": 10,
+      "accuracy": 0.5,
+      "brier_score": 0.3467620571831307,
+      "log_loss": 1.2756819512121498,
+      "roc_auc": 0.41666666666666663
+    },
+    {
+      "model": "composition_adjusted",
+      "n": 10,
+      "resolved_n": 10,
+      "accuracy": 0.4,
+      "brier_score": 0.3972141512496374,
+      "log_loss": 1.2233040552015038,
+      "roc_auc": 0.33333333333333337
+    },
+    {
+      "model": "historical_success_baseline",
+      "n": 10,
+      "resolved_n": 10,
+      "accuracy": 0.1,
+      "brier_score": 0.5125,
+      "log_loss": 1.2764331322530795,
+      "roc_auc": 0.08333333333333331
+    }
+  ],
+  "calibration": {
+    "elo_400": [
+      {
+        "bin": "0.0-0.2",
+        "count": 0,
+        "mean_predicted_probability": null,
+        "observed_team1_win_rate": null
+      },
+      {
+        "bin": "0.2-0.4",
+        "count": 0,
+        "mean_predicted_probability": null,
+        "observed_team1_win_rate": null
+      },
+      {
+        "bin": "0.4-0.6",
+        "count": 9,
+        "mean_predicted_probability": 0.4951448775517498,
+        "observed_team1_win_rate": 0.4444444444444444
+      },
+      {
+        "bin": "0.6-0.8",
+        "count": 1,
+        "mean_predicted_probability": 0.6063193657482904,
+        "observed_team1_win_rate": 0.0
+      },
+      {
+        "bin": "0.8-1.0",
+        "count": 0,
+        "mean_predicted_probability": null,
+        "observed_team1_win_rate": null
+      }
+    ],
+    "elo_scale_200": [
+      {
+        "bin": "0.0-0.2",
+        "count": 0,
+        "mean_predicted_probability": null,
+        "observed_team1_win_rate": null
+      },
+      {
+        "bin": "0.2-0.4",
+        "count": 2,
+        "mean_predicted_probability": 0.36036327245881095,
+        "observed_team1_win_rate": 1.0
+      },
+      {
+        "bin": "0.4-0.6",
+        "count": 7,
+        "mean_predicted_probability": 0.5281427482182084,
+        "observed_team1_win_rate": 0.2857142857142857
+      },
+      {
+        "bin": "0.6-0.8",
+        "count": 1,
+        "mean_predicted_probability": 0.7034401388024455,
+        "observed_team1_win_rate": 0.0
+      },
+      {
+        "bin": "0.8-1.0",
+        "count": 0,
+        "mean_predicted_probability": null,
+        "observed_team1_win_rate": null
+      }
+    ],
+    "elo_scale_300": [
+      {
+        "bin": "0.0-0.2",
+        "count": 0,
+        "mean_predicted_probability": null,
+        "observed_team1_win_rate": null
+      },
+      {
+        "bin": "0.2-0.4",
+        "count": 1,
+        "mean_predicted_probability": 0.3794832085922578,
+        "observed_team1_win_rate": 1.0
+      },
+      {
+        "bin": "0.4-0.6",
+        "count": 8,
+        "mean_predicted_probability": 0.5078961632449799,
+        "observed_team1_win_rate": 0.375
+      },
+      {
+        "bin": "0.6-0.8",
+        "count": 1,
+        "mean_predicted_probability": 0.6401055892654732,
+        "observed_team1_win_rate": 0.0
+      },
+      {
+        "bin": "0.8-1.0",
+        "count": 0,
+        "mean_predicted_probability": null,
+        "observed_team1_win_rate": null
+      }
+    ],
+    "elo_scale_500": [
+      {
+        "bin": "0.0-0.2",
+        "count": 0,
+        "mean_predicted_probability": null,
+        "observed_team1_win_rate": null
+      },
+      {
+        "bin": "0.2-0.4",
+        "count": 0,
+        "mean_predicted_probability": null,
+        "observed_team1_win_rate": null
+      },
+      {
+        "bin": "0.4-0.6",
+        "count": 10,
+        "mean_predicted_probability": 0.5050309251323655,
+        "observed_team1_win_rate": 0.4
+      },
+      {
+        "bin": "0.6-0.8",
+        "count": 0,
+        "mean_predicted_probability": null,
+        "observed_team1_win_rate": null
+      },
+      {
+        "bin": "0.8-1.0",
+        "count": 0,
+        "mean_predicted_probability": null,
+        "observed_team1_win_rate": null
+      }
+    ],
+    "appearance_shrunk_elo": [
+      {
+        "bin": "0.0-0.2",
+        "count": 0,
+        "mean_predicted_probability": null,
+        "observed_team1_win_rate": null
+      },
+      {
+        "bin": "0.2-0.4",
+        "count": 0,
+        "mean_predicted_probability": null,
+        "observed_team1_win_rate": null
+      },
+      {
+        "bin": "0.4-0.6",
+        "count": 10,
+        "mean_predicted_probability": 0.5037291397196085,
+        "observed_team1_win_rate": 0.4
+      },
+      {
+        "bin": "0.6-0.8",
+        "count": 0,
+        "mean_predicted_probability": null,
+        "observed_team1_win_rate": null
+      },
+      {
+        "bin": "0.8-1.0",
+        "count": 0,
+        "mean_predicted_probability": null,
+        "observed_team1_win_rate": null
+      }
+    ],
+    "composition_adjusted": [
+      {
+        "bin": "0.0-0.2",
+        "count": 3,
+        "mean_predicted_probability": 0.10734344186383431,
+        "observed_team1_win_rate": 0.6666666666666666
+      },
+      {
+        "bin": "0.2-0.4",
+        "count": 2,
+        "mean_predicted_probability": 0.2865295760911323,
+        "observed_team1_win_rate": 0.5
+      },
+      {
+        "bin": "0.4-0.6",
+        "count": 2,
+        "mean_predicted_probability": 0.5312842458796806,
+        "observed_team1_win_rate": 0.0
+      },
+      {
+        "bin": "0.6-0.8",
+        "count": 1,
+        "mean_predicted_probability": 0.6331048665781293,
+        "observed_team1_win_rate": 0.0
+      },
+      {
+        "bin": "0.8-1.0",
+        "count": 2,
+        "mean_predicted_probability": 0.8593349018353139,
+        "observed_team1_win_rate": 0.5
+      }
+    ],
+    "pre_day_logistic": [
+      {
+        "bin": "0.0-0.2",
+        "count": 2,
+        "mean_predicted_probability": 0.11799845053831487,
+        "observed_team1_win_rate": 0.5
+      },
+      {
+        "bin": "0.2-0.4",
+        "count": 4,
+        "mean_predicted_probability": 0.29076407565713525,
+        "observed_team1_win_rate": 0.5
+      },
+      {
+        "bin": "0.4-0.6",
+        "count": 2,
+        "mean_predicted_probability": 0.48422916319842546,
+        "observed_team1_win_rate": 0.0
+      },
+      {
+        "bin": "0.6-0.8",
+        "count": 0,
+        "mean_predicted_probability": null,
+        "observed_team1_win_rate": null
+      },
+      {
+        "bin": "0.8-1.0",
+        "count": 2,
+        "mean_predicted_probability": 0.9922428719629065,
+        "observed_team1_win_rate": 0.5
+      }
+    ],
+    "historical_success_baseline": [
+      {
+        "bin": "0.0-0.2",
+        "count": 0,
+        "mean_predicted_probability": null,
+        "observed_team1_win_rate": null
+      },
+      {
+        "bin": "0.2-0.4",
+        "count": 5,
+        "mean_predicted_probability": 0.25,
+        "observed_team1_win_rate": 0.8
+      },
+      {
+        "bin": "0.4-0.6",
+        "count": 0,
+        "mean_predicted_probability": null,
+        "observed_team1_win_rate": null
+      },
+      {
+        "bin": "0.6-0.8",
+        "count": 5,
+        "mean_predicted_probability": 0.75,
+        "observed_team1_win_rate": 0.0
+      },
+      {
+        "bin": "0.8-1.0",
+        "count": 0,
+        "mean_predicted_probability": null,
+        "observed_team1_win_rate": null
+      }
+    ],
+    "coin_flip_baseline": [
+      {
+        "bin": "0.0-0.2",
+        "count": 0,
+        "mean_predicted_probability": null,
+        "observed_team1_win_rate": null
+      },
+      {
+        "bin": "0.2-0.4",
+        "count": 0,
+        "mean_predicted_probability": null,
+        "observed_team1_win_rate": null
+      },
+      {
+        "bin": "0.4-0.6",
+        "count": 10,
+        "mean_predicted_probability": 0.5,
+        "observed_team1_win_rate": 0.4
+      },
+      {
+        "bin": "0.6-0.8",
+        "count": 0,
+        "mean_predicted_probability": null,
+        "observed_team1_win_rate": null
+      },
+      {
+        "bin": "0.8-1.0",
+        "count": 0,
+        "mean_predicted_probability": null,
+        "observed_team1_win_rate": null
+      }
+    ]
+  },
+  "predictions": [
+    {
+      "day_id": "day-0001",
+      "date": "2023-12-31",
+      "day_number": 1,
+      "actual_team1_outcome": 1,
+      "holdout": false,
+      "predictions": {
+        "elo_400": 0.5,
+        "elo_scale_200": 0.5,
+        "elo_scale_300": 0.5,
+        "elo_scale_500": 0.5,
+        "appearance_shrunk_elo": 0.5,
+        "composition_adjusted": 0.5,
+        "pre_day_logistic": 0.5,
+        "historical_success_baseline": 0.5,
+        "coin_flip_baseline": 0.5
+      },
+      "rating_difference": 0.0
+    },
+    {
+      "day_id": "day-0002",
+      "date": "2024-01-02",
+      "day_number": 2,
+      "actual_team1_outcome": 1,
+      "holdout": false,
+      "predictions": {
+        "elo_400": 0.5119903314638824,
+        "elo_scale_200": 0.5239668802413503,
+        "elo_scale_300": 0.515984725208132,
+        "elo_scale_500": 0.5095929272514915,
+        "appearance_shrunk_elo": 0.5019987611351537,
+        "composition_adjusted": 0.5,
+        "pre_day_logistic": 0.5,
+        "historical_success_baseline": 0.75,
+        "coin_flip_baseline": 0.5
+      },
+      "rating_difference": 8.333333333333258
+    },
+    {
+      "day_id": "day-0003",
+      "date": "2024-01-06",
+      "day_number": 3,
+      "actual_team1_outcome": 0,
+      "holdout": false,
+      "predictions": {
+        "elo_400": 0.5251994862079349,
+        "elo_scale_200": 0.5502712805269966,
+        "elo_scale_300": 0.5335771949198705,
+        "elo_scale_500": 0.5201657391215594,
+        "appearance_shrunk_elo": 0.507205459661666,
+        "composition_adjusted": 0.5,
+        "pre_day_logistic": 0.5,
+        "historical_success_baseline": 0.75,
+        "coin_flip_baseline": 0.5
+      },
+      "rating_difference": 17.52524492548423
+    },
+    {
+      "day_id": "day-0004",
+      "date": "2024-01-14",
+      "day_number": 4,
+      "actual_team1_outcome": 0,
+      "holdout": false,
+      "predictions": {
+        "elo_400": 0.6137719175117612,
+        "elo_scale_200": 0.7163424459532748,
+        "elo_scale_300": 0.6496710853013474,
+        "elo_scale_500": 0.591593380148953,
+        "appearance_shrunk_elo": 0.538732476226102,
+        "composition_adjusted": 0.5,
+        "pre_day_logistic": 0.5,
+        "historical_success_baseline": 0.75,
+        "coin_flip_baseline": 0.5
+      },
+      "rating_difference": 80.46526635806003
+    },
+    {
+      "day_id": "day-0005",
+      "date": "2024-05-27",
+      "day_number": 5,
+      "actual_team1_outcome": 0,
+      "holdout": false,
+      "predictions": {
+        "elo_400": 0.4790198892081076,
+        "elo_scale_200": 0.4581135262632476,
+        "elo_scale_300": 0.4720392854316508,
+        "elo_scale_500": 0.48321236308760857,
+        "appearance_shrunk_elo": 0.490243576207402,
+        "composition_adjusted": 0.5,
+        "pre_day_logistic": 0.5,
+        "historical_success_baseline": 0.75,
+        "coin_flip_baseline": 0.5
+      },
+      "rating_difference": -14.587039117487166
+    },
+    {
+      "day_id": "day-0006",
+      "date": "2024-06-02",
+      "day_number": 6,
+      "actual_team1_outcome": 1,
+      "holdout": false,
+      "predictions": {
+        "elo_400": 0.530120726793992,
+        "elo_scale_200": 0.5600236258850503,
+        "elo_scale_300": 0.5401231984106242,
+        "elo_scale_500": 0.524107088233089,
+        "appearance_shrunk_elo": 0.5142509812009762,
+        "composition_adjusted": 0.5,
+        "pre_day_logistic": 0.5,
+        "historical_success_baseline": 0.75,
+        "coin_flip_baseline": 0.5
+      },
+      "rating_difference": 20.95539855412062
+    },
+    {
+      "day_id": "day-0007",
+      "date": "2024-06-08",
+      "day_number": 7,
+      "actual_team1_outcome": 1,
+      "holdout": false,
+      "predictions": {
+        "elo_400": 0.5462397648112807,
+        "elo_scale_200": 0.5916953088497446,
+        "elo_scale_300": 0.5615164456555889,
+        "elo_scale_500": 0.537029888556164,
+        "appearance_shrunk_elo": 0.5227067471098912,
+        "composition_adjusted": 0.5,
+        "pre_day_logistic": 0.5,
+        "historical_success_baseline": 0.75,
+        "coin_flip_baseline": 0.5
+      },
+      "rating_difference": 32.22275127145576
+    },
+    {
+      "day_id": "day-0008",
+      "date": "2024-06-08",
+      "day_number": 8,
+      "actual_team1_outcome": 0,
+      "holdout": false,
+      "predictions": {
+        "elo_400": 0.44397574579601967,
+        "elo_scale_200": 0.3893408032266797,
+        "elo_scale_300": 0.42554379957286204,
+        "elo_scale_500": 0.4551127789608971,
+        "appearance_shrunk_elo": 0.47220838237843576,
+        "composition_adjusted": 0.5,
+        "pre_day_logistic": 0.5,
+        "historical_success_baseline": 0.25,
+        "coin_flip_baseline": 0.5
+      },
+      "rating_difference": -39.0937963245392
+    },
+    {
+      "day_id": "day-0009",
+      "date": "2024-06-25",
+      "day_number": 9,
+      "actual_team1_outcome": 0,
+      "holdout": false,
+      "predictions": {
+        "elo_400": 0.45872969414044223,
+        "elo_scale_200": 0.4180179282483814,
+        "elo_scale_300": 0.4450700476173177,
+        "elo_scale_500": 0.4669566992617294,
+        "appearance_shrunk_elo": 0.467967404040562,
+        "composition_adjusted": 0.31603232981816914,
+        "pre_day_logistic": 0.7989891760669938,
+        "historical_success_baseline": 0.75,
+        "coin_flip_baseline": 0.5
+      },
+      "rating_difference": -28.742939538868086
+    },
+    {
+      "day_id": "day-0010",
+      "date": "2024-06-29",
+      "day_number": 10,
+      "actual_team1_outcome": 1,
+      "holdout": false,
+      "predictions": {
+        "elo_400": 0.3455737426780779,
+        "elo_scale_200": 0.21804329995494617,
+        "elo_scale_300": 0.2991384611652753,
+        "elo_scale_500": 0.37499609606140594,
+        "appearance_shrunk_elo": 0.4000312968961155,
+        "composition_adjusted": 0.46660784126322846,
+        "pre_day_logistic": 0.488981633362385,
+        "historical_success_baseline": 0.25,
+        "coin_flip_baseline": 0.5
+      },
+      "rating_difference": -110.92799179488588
+    },
+    {
+      "day_id": "day-0011",
+      "date": "2024-06-30",
+      "day_number": 11,
+      "actual_team1_outcome": 1,
+      "holdout": false,
+      "predictions": {
+        "elo_400": 0.6310570115582427,
+        "elo_scale_200": 0.7452634983179864,
+        "elo_scale_300": 0.6716532745708524,
+        "elo_scale_500": 0.6057311644522124,
+        "appearance_shrunk_elo": 0.5860393414148237,
+        "composition_adjusted": 0.9363575501011702,
+        "pre_day_logistic": 0.950662638691259,
+        "historical_success_baseline": 0.75,
+        "coin_flip_baseline": 0.5
+      },
+      "rating_difference": 93.2437340933891
+    },
+    {
+      "day_id": "day-0012",
+      "date": "2024-07-07",
+      "day_number": 12,
+      "actual_team1_outcome": 1,
+      "holdout": false,
+      "predictions": {
+        "elo_400": 0.6979666918950127,
+        "elo_scale_200": 0.8422769401664298,
+        "elo_scale_300": 0.7534031090568571,
+        "elo_scale_500": 0.6615271768555355,
+        "appearance_shrunk_elo": 0.6366294173335805,
+        "composition_adjusted": 0.5213735150187052,
+        "pre_day_logistic": 0.507209388627144,
+        "historical_success_baseline": 0.75,
+        "coin_flip_baseline": 0.5
+      },
+      "rating_difference": 145.51194338792902
+    },
+    {
+      "day_id": "day-0013",
+      "date": "2024-07-20",
+      "day_number": 13,
+      "actual_team1_outcome": 1,
+      "holdout": false,
+      "predictions": {
+        "elo_400": 0.3684947191264766,
+        "elo_scale_200": 0.2540059662177539,
+        "elo_scale_300": 0.327780687112659,
+        "elo_scale_500": 0.39390095026155253,
+        "appearance_shrunk_elo": 0.4155311978024413,
+        "composition_adjusted": 0.3662438901013677,
+        "pre_day_logistic": 0.18418959777530217,
+        "historical_success_baseline": 0.25,
+        "coin_flip_baseline": 0.5
+      },
+      "rating_difference": -93.57828729543394
+    },
+    {
+      "day_id": "day-0014",
+      "date": "2024-11-29",
+      "day_number": 14,
+      "actual_team1_outcome": 0,
+      "holdout": false,
+      "predictions": {
+        "elo_400": 0.6422322825752853,
+        "elo_scale_200": 0.7631689133092633,
+        "elo_scale_300": 0.6856991104789881,
+        "elo_scale_500": 0.6149227971685901,
+        "appearance_shrunk_elo": 0.5994019506992885,
+        "composition_adjusted": 0.5394586051292551,
+        "pre_day_logistic": 0.5526415717085709,
+        "historical_success_baseline": 0.75,
+        "coin_flip_baseline": 0.5
+      },
+      "rating_difference": 101.63639278124924
+    },
+    {
+      "day_id": "day-0015",
+      "date": "2024-12-27",
+      "day_number": 15,
+      "actual_team1_outcome": 0,
+      "holdout": false,
+      "predictions": {
+        "elo_400": 0.6106793525756644,
+        "elo_scale_200": 0.7110188498077846,
+        "elo_scale_300": 0.6457077778508921,
+        "elo_scale_500": 0.5890731113642829,
+        "appearance_shrunk_elo": 0.583516226428398,
+        "composition_adjusted": 0.21136684170714667,
+        "pre_day_logistic": 0.15479866643082713,
+        "historical_success_baseline": 0.75,
+        "coin_flip_baseline": 0.5
+      },
+      "rating_difference": 78.20231983078679
+    },
+    {
+      "day_id": "day-0016",
+      "date": "2024-12-31",
+      "day_number": 16,
+      "actual_team1_outcome": 0,
+      "holdout": false,
+      "predictions": {
+        "elo_400": 0.5165206267331739,
+        "elo_scale_200": 0.5330052208603963,
+        "elo_scale_300": 0.5220212684099371,
+        "elo_scale_500": 0.5132182334904409,
+        "appearance_shrunk_elo": 0.5031364138779844,
+        "composition_adjusted": 0.09327847256735235,
+        "pre_day_logistic": 0.3319592170205041,
+        "historical_success_baseline": 0.75,
+        "coin_flip_baseline": 0.5
+      },
+      "rating_difference": 11.4838875420146
+    },
+    {
+      "day_id": "day-0017",
+      "date": "2025-01-02",
+      "day_number": 17,
+      "actual_team1_outcome": 0,
+      "holdout": false,
+      "predictions": {
+        "elo_400": 0.5097252600218727,
+        "elo_scale_200": 0.519443164252766,
+        "elo_scale_300": 0.5129657415636835,
+        "elo_scale_500": 0.5077805612750194,
+        "appearance_shrunk_elo": 0.508046184382641,
+        "composition_adjusted": 0.6593285254042603,
+        "pre_day_logistic": 0.5242231245480519,
+        "historical_success_baseline": 0.75,
+        "coin_flip_baseline": 0.5
+      },
+      "rating_difference": 6.758655223753522
+    },
+    {
+      "day_id": "day-0018",
+      "date": "2025-05-26",
+      "day_number": 18,
+      "actual_team1_outcome": 1,
+      "holdout": true,
+      "predictions": {
+        "elo_400": 0.4958221624861528,
+        "elo_scale_200": 0.49164490830229246,
+        "elo_scale_300": 0.4944296508102609,
+        "elo_scale_500": 0.4966577019864555,
+        "appearance_shrunk_elo": 0.508480257102772,
+        "composition_adjusted": 0.8832698320533492,
+        "pre_day_logistic": 0.9900531320289531,
+        "historical_success_baseline": 0.25,
+        "coin_flip_baseline": 0.5
+      },
+      "rating_difference": -2.903126409762308
+    },
+    {
+      "day_id": "day-0019",
+      "date": "2025-11-28",
+      "day_number": 19,
+      "actual_team1_outcome": 0,
+      "holdout": true,
+      "predictions": {
+        "elo_400": 0.5390829021406219,
+        "elo_scale_200": 0.5776911198550696,
+        "elo_scale_300": 0.5520280465901773,
+        "elo_scale_500": 0.5312892941074358,
+        "appearance_shrunk_elo": 0.5281371075048603,
+        "composition_adjusted": 0.8353999716172786,
+        "pre_day_logistic": 0.9944326118968599,
+        "historical_success_baseline": 0.25,
+        "coin_flip_baseline": 0.5
+      },
+      "rating_difference": 27.213095603203556
+    },
+    {
+      "day_id": "day-0020",
+      "date": "2025-12-26",
+      "day_number": 20,
+      "actual_team1_outcome": 0,
+      "holdout": true,
+      "predictions": {
+        "elo_400": 0.5432513467977755,
+        "elo_scale_200": 0.5858602259094364,
+        "elo_scale_300": 0.557556680435243,
+        "elo_scale_500": 0.5346322269166126,
+        "appearance_shrunk_elo": 0.5341372137713404,
+        "composition_adjusted": 0.6331048665781293,
+        "pre_day_logistic": 0.22856386709838253,
+        "historical_success_baseline": 0.75,
+        "coin_flip_baseline": 0.5
+      },
+      "rating_difference": 30.12941449342202
+    },
+    {
+      "day_id": "day-0021",
+      "date": "2026-06-20",
+      "day_number": 21,
+      "actual_team1_outcome": 1,
+      "holdout": true,
+      "predictions": {
+        "elo_400": 0.4088293874771646,
+        "elo_scale_200": 0.3235262316896353,
+        "elo_scale_300": 0.3794832085922578,
+        "elo_scale_500": 0.42676912334856276,
+        "appearance_shrunk_elo": 0.424185493022679,
+        "composition_adjusted": 0.017062237979845872,
+        "pre_day_logistic": 0.04356204759514341,
+        "historical_success_baseline": 0.25,
+        "coin_flip_baseline": 0.5
+      },
+      "rating_difference": -64.06829226123455
+    },
+    {
+      "day_id": "day-0022",
+      "date": "2026-06-28",
+      "day_number": 22,
+      "actual_team1_outcome": 0,
+      "holdout": true,
+      "predictions": {
+        "elo_400": 0.4801040961238423,
+        "elo_scale_200": 0.46027109851213127,
+        "elo_scale_300": 0.4734830161537776,
+        "elo_scale_500": 0.48408025096875296,
+        "appearance_shrunk_elo": 0.4870289754024037,
+        "composition_adjusted": 0.5871643035518774,
+        "pre_day_logistic": 0.5486243910399147,
+        "historical_success_baseline": 0.75,
+        "coin_flip_baseline": 0.5
+      },
+      "rating_difference": -13.832393792553376
+    },
+    {
+      "day_id": "day-0023",
+      "date": "2026-07-11",
+      "day_number": 23,
+      "actual_team1_outcome": 1,
+      "holdout": true,
+      "predictions": {
+        "elo_400": 0.5147394146876025,
+        "elo_scale_200": 0.5294532344737626,
+        "elo_scale_300": 0.5196481256897522,
+        "elo_scale_500": 0.5117927617407063,
+        "appearance_shrunk_elo": 0.5066674544334072,
+        "composition_adjusted": 0.1259589321240084,
+        "pre_day_logistic": 0.27063382286124793,
+        "historical_success_baseline": 0.25,
+        "coin_flip_baseline": 0.5
+      },
+      "rating_difference": 10.244962661409545
+    },
+    {
+      "day_id": "day-0024",
+      "date": "2026-07-19",
+      "day_number": 24,
+      "actual_team1_outcome": 0,
+      "holdout": true,
+      "predictions": {
+        "elo_400": 0.5476206105612897,
+        "elo_scale_200": 0.5943850645653009,
+        "elo_scale_300": 0.5633449774175,
+        "elo_scale_500": 0.5381380867233024,
+        "appearance_shrunk_elo": 0.532879309837143,
+        "composition_adjusted": 0.25329058578379315,
+        "pre_day_logistic": 0.284068360638227,
+        "historical_success_baseline": 0.75,
+        "coin_flip_baseline": 0.5
+      },
+      "rating_difference": 33.19079001064256
+    },
+    {
+      "day_id": "day-0025",
+      "date": "2026-11-25",
+      "day_number": 25,
+      "actual_team1_outcome": 0,
+      "holdout": true,
+      "predictions": {
+        "elo_400": 0.47880879611549093,
+        "elo_scale_200": 0.4576935859094655,
+        "elo_scale_300": 0.47175821716626537,
+        "elo_scale_500": 0.48304338038353456,
+        "appearance_shrunk_elo": 0.477459873068429,
+        "composition_adjusted": 0.17900915548764865,
+        "pre_day_logistic": 0.41983393535693625,
+        "historical_success_baseline": 0.75,
+        "coin_flip_baseline": 0.5
+      },
+      "rating_difference": -14.73398295197353
+    },
+    {
+      "day_id": "day-0026",
+      "date": "2026-11-27",
+      "day_number": 26,
+      "actual_team1_outcome": 1,
+      "holdout": true,
+      "predictions": {
+        "elo_400": 0.44804518157580775,
+        "elo_scale_200": 0.3972003132279866,
+        "elo_scale_300": 0.4309205916968628,
+        "elo_scale_500": 0.4583820912989873,
+        "appearance_shrunk_elo": 0.4544703210474106,
+        "composition_adjusted": 0.31976856639847145,
+        "pre_day_logistic": 0.3797902520306835,
+        "historical_success_baseline": 0.25,
+        "coin_flip_baseline": 0.5
+      },
+      "rating_difference": -36.232687134028765
+    },
+    {
+      "day_id": "day-0027",
+      "date": "2026-12-26",
+      "day_number": 27,
+      "actual_team1_outcome": 0,
+      "holdout": true,
+      "predictions": {
+        "elo_400": 0.6063193657482904,
+        "elo_scale_200": 0.7034401388024455,
+        "elo_scale_300": 0.6401055892654732,
+        "elo_scale_500": 0.5855243338493049,
+        "appearance_shrunk_elo": 0.5838453920056405,
+        "composition_adjusted": 0.4754041882074838,
+        "pre_day_logistic": 0.1924348534814863,
+        "historical_success_baseline": 0.75,
+        "coin_flip_baseline": 0.5
+      },
+      "rating_difference": 75.0229552182559
+    }
+  ]
+}

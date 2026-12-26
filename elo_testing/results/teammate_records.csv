@@ -1,0 +1,121 @@
+player,teammate,shared_appearances,record_with,win_pct_with,appearances_without,record_without,win_pct_without,difference_with_minus_without,meets_minimum_sample
+Aaron,AB,16,6-10,0.375,1,1-0,1.0,-0.625,True
+AB,Aaron,16,6-10,0.375,9,7-2,0.7778,-0.4028,True
+Aaron,Anthony,4,2-2,0.5,13,5-8,0.3846,0.1154,True
+Anthony,Aaron,4,2-2,0.5,2,0-2,0.0,0.5,True
+Aaron,Brandon,14,8-6,0.5714,3,-1-4,-0.3333,0.9048,True
+Brandon,Aaron,14,8-6,0.5714,11,5-6,0.4545,0.1169,True
+Aaron,Chris,4,2-2,0.5,13,5-8,0.3846,0.1154,True
+Chris,Aaron,4,2-2,0.5,-1,0--1,-0.0,0.5,True
+Aaron,Eric,8,6-2,0.75,9,1-8,0.1111,0.6389,True
+Eric,Aaron,8,6-2,0.75,14,5-9,0.3571,0.3929,True
+Aaron,Jacob,14,2-12,0.1429,3,5--2,1.6667,-1.5238,True
+Jacob,Aaron,14,2-12,0.1429,13,10-3,0.7692,-0.6264,True
+Aaron,Kiernan,6,2-4,0.3333,11,5-6,0.4545,-0.1212,True
+Kiernan,Aaron,6,2-4,0.3333,15,7-8,0.4667,-0.1333,True
+Aaron,Sam G,30,14-16,0.4667,-13,-7--6,0.5385,-0.0718,True
+Sam G,Aaron,30,14-16,0.4667,-3,2--5,-0.6667,1.1333,True
+Aaron,Sam S,6,2-4,0.3333,11,5-6,0.4545,-0.1212,True
+Sam S,Aaron,6,2-4,0.3333,12,6-6,0.5,-0.1667,True
+AB,Anthony,4,2-2,0.5,21,11-10,0.5238,-0.0238,True
+Anthony,AB,4,2-2,0.5,2,0-2,0.0,0.5,True
+AB,Brandon,20,10-10,0.5,5,3-2,0.6,-0.1,True
+Brandon,AB,20,10-10,0.5,5,3-2,0.6,-0.1,True
+AB,Chris,2,2-0,1.0,23,11-12,0.4783,0.5217,False
+Chris,AB,2,2-0,1.0,1,0-1,0.0,1.0,False
+AB,Eric,16,8-8,0.5,9,5-4,0.5556,-0.0556,True
+Eric,AB,16,8-8,0.5,6,3-3,0.5,0.0,True
+AB,Jacob,24,10-14,0.4167,1,3--2,3.0,-2.5833,True
+Jacob,AB,24,10-14,0.4167,3,2-1,0.6667,-0.25,True
+AB,Kiernan,12,8-4,0.6667,13,5-8,0.3846,0.2821,True
+Kiernan,AB,12,8-4,0.6667,9,1-8,0.1111,0.5556,True
+AB,Quinn,4,4-0,1.0,21,9-12,0.4286,0.5714,True
+Quinn,AB,4,4-0,1.0,5,0-5,0.0,1.0,True
+AB,Sam G,26,16-10,0.6154,-1,-3-2,3.0,-2.3846,True
+Sam G,AB,26,16-10,0.6154,1,0-1,0.0,0.6154,True
+AB,Sam S,14,6-8,0.4286,11,7-4,0.6364,-0.2078,True
+Sam S,AB,14,6-8,0.4286,4,2-2,0.5,-0.0714,True
+AB,Tighe,2,2-0,1.0,23,11-12,0.4783,0.5217,False
+Tighe,AB,2,2-0,1.0,0,,,,False
+Adam,Chris,2,2-0,1.0,-1,-1-0,1.0,0.0,False
+Chris,Adam,2,2-0,1.0,1,0-1,0.0,1.0,False
+Adam,Jacob,2,2-0,1.0,-1,-1-0,1.0,0.0,False
+Jacob,Adam,2,2-0,1.0,25,10-15,0.4,0.6,False
+Adam,Sam G,2,2-0,1.0,-1,-1-0,1.0,0.0,False
+Sam G,Adam,2,2-0,1.0,25,14-11,0.56,0.44,False
+Anthony,Eric,6,2-4,0.3333,0,,,,True
+Eric,Anthony,6,2-4,0.3333,16,9-7,0.5625,-0.2292,True
+Anthony,Jacob,8,2-6,0.25,-2,0--2,-0.0,0.25,True
+Jacob,Anthony,8,2-6,0.25,19,10-9,0.5263,-0.2763,True
+Anthony,Kiernan,6,2-4,0.3333,0,,,,True
+Kiernan,Anthony,6,2-4,0.3333,15,7-8,0.4667,-0.1333,True
+Anthony,Quinn,6,2-4,0.3333,0,,,,True
+Quinn,Anthony,6,2-4,0.3333,3,2-1,0.6667,-0.3333,True
+Anthony,Sam G,6,2-4,0.3333,0,,,,True
+Sam G,Anthony,6,2-4,0.3333,21,14-7,0.6667,-0.3333,True
+Anthony,Sam S,6,2-4,0.3333,0,,,,True
+Sam S,Anthony,6,2-4,0.3333,12,6-6,0.5,-0.1667,True
+Brandon,Charlie,2,2-0,1.0,23,11-12,0.4783,0.5217,False
+Charlie,Brandon,2,2-0,1.0,-1,-1-0,1.0,0.0,False
+Brandon,Chris,4,2-2,0.5,21,11-10,0.5238,-0.0238,True
+Chris,Brandon,4,2-2,0.5,-1,0--1,-0.0,0.5,True
+Brandon,Eric,16,8-8,0.5,9,5-4,0.5556,-0.0556,True
+Eric,Brandon,16,8-8,0.5,6,3-3,0.5,0.0,True
+Brandon,Jacob,20,10-10,0.5,5,3-2,0.6,-0.1,True
+Jacob,Brandon,20,10-10,0.5,7,2-5,0.2857,0.2143,True
+Brandon,Joe,2,2-0,1.0,23,11-12,0.4783,0.5217,False
+Joe,Brandon,2,2-0,1.0,-1,-1-0,1.0,0.0,False
+Brandon,Kiernan,24,10-14,0.4167,1,3--2,3.0,-2.5833,True
+Kiernan,Brandon,24,10-14,0.4167,-3,-1--2,0.3333,0.0833,True
+Brandon,Quinn,10,6-4,0.6,15,7-8,0.4667,0.1333,True
+Quinn,Brandon,10,6-4,0.6,-1,-2-1,2.0,-1.4,True
+Brandon,Sam G,12,10-2,0.8333,13,3-10,0.2308,0.6026,True
+Sam G,Brandon,12,10-2,0.8333,15,6-9,0.4,0.4333,True
+Brandon,Sam S,14,6-8,0.4286,11,7-4,0.6364,-0.2078,True
+Sam S,Brandon,14,6-8,0.4286,4,2-2,0.5,-0.0714,True
+Brandon,Tighe,2,0-2,0.0,23,13-10,0.5652,-0.5652,False
+Tighe,Brandon,2,0-2,0.0,0,,,,False
+Charlie,Eric,2,2-0,1.0,-1,-1-0,1.0,0.0,False
+Eric,Charlie,2,2-0,1.0,20,9-11,0.45,0.55,False
+Charlie,Jacob,2,2-0,1.0,-1,-1-0,1.0,0.0,False
+Jacob,Charlie,2,2-0,1.0,25,10-15,0.4,0.6,False
+Chris,Jacob,4,2-2,0.5,-1,0--1,-0.0,0.5,True
+Jacob,Chris,4,2-2,0.5,23,10-13,0.4348,0.0652,True
+Chris,Sam G,6,4-2,0.6667,-3,-2--1,0.6667,0.0,True
+Sam G,Chris,6,4-2,0.6667,21,12-9,0.5714,0.0952,True
+Eric,Jacob,16,8-8,0.5,6,3-3,0.5,0.0,True
+Jacob,Eric,16,8-8,0.5,11,4-7,0.3636,0.1364,True
+Eric,Joe,2,2-0,1.0,20,9-11,0.45,0.55,False
+Joe,Eric,2,2-0,1.0,-1,-1-0,1.0,0.0,False
+Eric,Kiernan,18,6-12,0.3333,4,5--1,1.25,-0.9167,True
+Kiernan,Eric,18,6-12,0.3333,3,3-0,1.0,-0.6667,True
+Eric,Quinn,10,4-6,0.4,12,7-5,0.5833,-0.1833,True
+Quinn,Eric,10,4-6,0.4,-1,0--1,-0.0,0.4,True
+Eric,Sam G,22,14-8,0.6364,0,,,,True
+Sam G,Eric,22,14-8,0.6364,5,2-3,0.4,0.2364,True
+Eric,Sam S,18,10-8,0.5556,4,1-3,0.25,0.3056,True
+Sam S,Eric,18,10-8,0.5556,0,,,,True
+Jacob,Joe,2,2-0,1.0,25,10-15,0.4,0.6,False
+Joe,Jacob,2,2-0,1.0,-1,-1-0,1.0,0.0,False
+Jacob,Kiernan,10,2-8,0.2,17,10-7,0.5882,-0.3882,True
+Kiernan,Jacob,10,2-8,0.2,11,7-4,0.6364,-0.4364,True
+Jacob,Quinn,8,2-6,0.25,19,10-9,0.5263,-0.2763,True
+Quinn,Jacob,8,2-6,0.25,1,2--1,2.0,-1.75,True
+Jacob,Sam G,30,16-14,0.5333,-3,-4-1,1.3333,-0.8,True
+Sam G,Jacob,30,16-14,0.5333,-3,0--3,-0.0,0.5333,True
+Jacob,Sam S,12,0-12,0.0,15,12-3,0.8,-0.8,True
+Sam S,Jacob,12,0-12,0.0,6,8--2,1.3333,-1.3333,True
+Kiernan,Quinn,18,8-10,0.4444,3,1-2,0.3333,0.1111,True
+Quinn,Kiernan,18,8-10,0.4444,-9,-4--5,0.4444,0.0,True
+Kiernan,Sam G,4,2-2,0.5,17,7-10,0.4118,0.0882,True
+Sam G,Kiernan,4,2-2,0.5,23,14-9,0.6087,-0.1087,True
+Kiernan,Sam S,22,10-12,0.4545,-1,-1-0,1.0,-0.5455,True
+Sam S,Kiernan,22,10-12,0.4545,-4,-2--2,0.5,-0.0455,True
+Kiernan,Tighe,4,2-2,0.5,17,7-10,0.4118,0.0882,True
+Tighe,Kiernan,4,2-2,0.5,-2,-1--1,0.5,0.0,True
+Quinn,Sam S,12,4-8,0.3333,-3,0--3,-0.0,0.3333,True
+Sam S,Quinn,12,4-8,0.3333,6,4-2,0.6667,-0.3333,True
+Sam G,Sam S,8,6-2,0.75,19,10-9,0.5263,0.2237,True
+Sam S,Sam G,8,6-2,0.75,10,2-8,0.2,0.55,True
+Sam S,Tighe,2,0-2,0.0,16,8-8,0.5,-0.5,False
+Tighe,Sam S,2,0-2,0.0,0,,,,False
