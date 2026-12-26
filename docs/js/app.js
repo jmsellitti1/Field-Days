@@ -30,6 +30,11 @@ async function loadDashboard() {
 }
 
 function initializeFilters() {
+    const previousValues = new Map(
+        [...document.querySelectorAll('.season-select, #overview-season, #history-player')]
+            .map(select => [select.id, select.value]),
+    );
+    const previousGameType = state.activeGameType;
     const years = state.data.metadata.years || [];
     for (const select of document.querySelectorAll('.season-select')) {
         select.replaceChildren(new Option('All Time', 'all'));
@@ -42,14 +47,21 @@ function initializeFilters() {
     player.replaceChildren(new Option('All Players', ''));
     state.data.metadata.players.forEach(name => player.add(new Option(name, name)));
 
+    for (const [id, value] of previousValues) {
+        const select = document.getElementById(id);
+        if ([...select.options].some(option => option.value === value)) {
+            select.value = value;
+        }
+    }
+
     const gameWrap = document.getElementById('game-type-buttons');
     gameWrap.replaceChildren();
     const types = orderedGameTypes(state.data.metadata.game_types || []);
-    state.activeGameType = types[0] || null;
-    types.forEach((type, index) => {
+    state.activeGameType = types.includes(previousGameType) ? previousGameType : types[0] || null;
+    types.forEach(type => {
         const button = document.createElement('button');
         button.type = 'button';
-        button.className = `choice-btn${index === 0 ? ' active' : ''}`;
+        button.className = `choice-btn${type === state.activeGameType ? ' active' : ''}`;
         button.textContent = GAME_NAMES[type] || type;
         button.addEventListener('click', () => {
             state.activeGameType = type;
